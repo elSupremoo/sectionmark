@@ -48,6 +48,7 @@ class OllamaProvider(Provider):
                 for t in tools],
             "stream": False,
             "think": self.think,
+            "truncate": False,  # otherwise it drops the start of a long conversation in silence
             "options": {"num_ctx": self.context, "num_predict": 1500, "temperature": 0, "seed": 1},
         }
         end = time.monotonic() + timeout
@@ -105,6 +106,8 @@ class OllamaProvider(Provider):
             raise ProviderError(f"{self.model} did not answer in time.") from e
         except httpx2.HTTPStatusError as e:
             detail = f"error {e.response.status_code}"
+            if e.response.status_code == 400:  # the conversation is longer than the context
+                raise ProviderError(f"{self.model} refused the request: {e.response.text}") from e
             if e.response.status_code == 404:
                 detail = f"not installed. Run: ollama pull {self.model}"
             raise ProviderDown(f"{self.model}: {detail}") from e

@@ -137,6 +137,14 @@ def test_ollama_round_trip():
     assert sent[1]["messages"][3] == {"role": "tool", "tool_name": "search",
                                       "content": "Error: Bad query."}
     assert sent[0]["options"]["num_ctx"] == 8192
+    assert sent[0]["truncate"] is False
+
+
+def test_a_conversation_too_long_for_ollama_is_a_failure_of_the_answer():
+    provider = ollama(lambda r: httpx2.Response(400, json={"error": "exceeds the context length"}))
+    with pytest.raises(ProviderError, match="exceeds the context length") as caught:
+        provider.reply(SYSTEM, TOOLS, [User("?")], 30)
+    assert not isinstance(caught.value, ProviderDown)
 
 
 @pytest.mark.parametrize("first", ["", 'search\n{"query": "noise"}'])
