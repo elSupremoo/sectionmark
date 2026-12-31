@@ -22,7 +22,7 @@ class Settings:
     search_mode: str = field(default_factory=lambda: _env("SEARCH_MODE", "vector+rerank"))
     provider: str = field(default_factory=lambda: _env("PROVIDER", "ollama"))
     ollama_url: str = field(default_factory=lambda: _env("OLLAMA_URL", "http://127.0.0.1:11434"))
-    ollama_model: str = field(default_factory=lambda: _env("OLLAMA_MODEL", "qwen3:14b"))
+    ollama_model: str = field(default_factory=lambda: _env("OLLAMA_MODEL", "qwen3:8b"))
     ollama_context: int = field(  # tokens; more takes more graphics memory
         default_factory=lambda: int(_env("OLLAMA_CONTEXT", "8192")))
     claude_model: str = field(default_factory=lambda: _env("CLAUDE_MODEL", "claude-opus-5-6"))

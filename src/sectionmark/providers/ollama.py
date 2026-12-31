@@ -29,7 +29,7 @@ class OllamaProvider(Provider):
     the output limited to JSON that fits one of the tools.
     """
 
-    def __init__(self, model: str = "qwen3:14b", url: str = "http://127.0.0.1:11434",
+    def __init__(self, model: str = "qwen3:8b", url: str = "http://127.0.0.1:11434",
                  context: int = 8192, think: bool = False,
                  transport: httpx2.BaseTransport | None = None):
         self.name = f"ollama/{model}"
