@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+# built by `sectionmark index`
+data/*.db
+data/*.db-*
+data/models/
+.env
+.env.*
