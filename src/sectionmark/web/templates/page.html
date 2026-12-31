@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{% if question %}{{ question }}{% elif place %}29 CFR {{ place.node.id }}{% else %}Ask the general industry safety standards{% endif %} | sectionmark</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/page.css">
+<script src="/static/page.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#book">Skip to the regulation text</a>
+<div class="spread">
+<main class="cover" id="cover">
+  <header>
+    <p class="volume"><a href="/">29 CFR Part 1910</a></p>
+    <h1>Ask the general industry safety standards</h1>
+    <p>Answers come only from the regulation as it stood on {{ edition }}. Every statement links to the paragraph it comes from.</p>
+  </header>
+  <form action="/" method="get" id="ask">
+    <label for="q">Your question</label>
+    <textarea id="q" name="q" rows="2" maxlength="{{ longest }}" required>{{ question }}</textarea>
+    <button type="submit">Ask</button>
+  </form>
+  {% if problem %}<p class="problem" role="alert">{{ problem }}</p>{% endif %}
+  <div id="examples"{% if answer %} hidden{% endif %}>
+    <h2>Questions to try</h2>
+    <ul>
+    {% for example in examples %}
+      <li><a href="/?q={{ example|urlencode }}">{{ example }}</a></li>
+    {% endfor %}
+    </ul>
+  </div>
+  <div id="status" role="status"></div>
+  <div id="answer">{% if answer %}{% include "answer.html" %}{% endif %}</div>
+  <footer>
+    <p><strong>This is not legal or safety advice.</strong> A language model ({{ model }}) writes the statements and can misread the text. Read the cited paragraph, and check the current regulation at <a href="https://www.ecfr.gov/current/title-29/part-1910">ecfr.gov</a>, before you rely on it.</p>
+  </footer>
+</main>
+<section class="book" id="book" tabindex="-1" aria-label="Regulation text">
+  {% if place %}{% include "paragraph.html" %}{% else %}{% include "contents.html" %}{% endif %}
+</section>
+</div>
+</body>
+</html>

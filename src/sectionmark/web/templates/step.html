@@ -1,0 +1,8 @@
+<li>
+{% if not step.ok %}Tried something that is not there: {{ step.summary }}
+{% elif step.tool == "search" %}Searched for “{{ step.arguments.query }}”
+{% elif step.tool == "lookup_definition" %}Looked up “{{ step.arguments.term }}”
+{% elif step.tool == "follow_reference" %}Followed a reference to <a href="{{ url(step.summary) }}">{{ step.summary }}</a>
+{% else %}Opened <a href="{{ url(step.summary) }}">{{ step.summary }}</a>
+{% endif %}
+</li>

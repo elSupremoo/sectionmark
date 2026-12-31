@@ -1,0 +1,12 @@
+<article>
+  <header><h2>Contents of Part 1910</h2></header>
+  <p>Ask a question, or open a section to read it.</p>
+  {% for name, sections in subparts %}
+  <details class="subpart-list">
+    <summary>{{ name }}</summary>
+    <ul>
+    {% for section in sections %}<li><a href="{{ url(section.id) }}">§ {{ section.id }}</a> {{ section.heading }}</li>{% endfor %}
+    </ul>
+  </details>
+  {% endfor %}
+</article>

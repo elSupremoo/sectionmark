@@ -1,0 +1,54 @@
+{% macro words(level) %}
+{% if level.table %}
+<div class="scroll" role="region" aria-label="{{ level.table.caption }}" tabindex="0">
+<table>
+  <caption>{{ level.table.caption }}</caption>
+  <thead><tr>{% for cell in level.table.header %}<th scope="col">{{ cell }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for cells, marked in level.table.rows %}
+  <tr{% if marked %} class="marked"{% endif %}>{% for cell in cells %}<td{% if loop.last and cells|length < level.table.header|length %} colspan="{{ level.table.header|length - cells|length + 1 }}"{% endif %}>{{ cell }}</td>{% endfor %}</tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% if level.table.hidden %}<p><a href="{{ url(level.node.id) }}?whole=true">Show the other {{ level.table.hidden }} rows</a></p>{% endif %}
+{% elif level.node.reserved %}<p>Reserved.</p>
+{% else %}
+<p>{% for piece in level.pieces %}{% if piece.marked %}<mark>{% endif %}{% if piece.heading %}<b>{{ piece.text }}</b>{% else %}{{ piece.text }}{% endif %}{% if piece.marked %}</mark>{% endif %}{% endfor %}</p>
+{% endif %}
+{% if level.node.kind == "appendix" %}<p class="aside">The text of appendices is not in this index.</p>{% endif %}
+{% if level.node.has_figure %}<p class="aside">A figure or formula printed here is not shown. See ecfr.gov.</p>{% endif %}
+{% endmacro %}
+<article>
+  <p class="back"><a href="#cover">Back to the question</a></p>
+  <header>
+    <p class="subpart"><a href="/">{{ place.node.subpart }}</a></p>
+    {% if place.section %}
+    <h2><a href="{{ url(place.section.id) }}">§ {{ place.section.id }}</a> {{ place.section.heading }}</h2>
+    {% else %}<h2>{{ place.node.id }}</h2>{% endif %}
+  </header>
+  {% if place.levels %}
+  <ol class="ladder">
+  {% for level in place.levels %}
+    <li class="{{ 'here' if loop.last else 'above' }}">
+      <nav aria-label="{% if level.markers|length > 1 %}Paragraphs next to {{ level.node.id }}{% else %}{{ level.node.id }}{% endif %}">
+      {% for marker in level.markers %}<a href="{{ url(marker.id) }}"{% if marker.current %} aria-current="true"{% endif %}>{{ marker.label }}</a>{% endfor %}
+      </nav>
+      {{ words(level) }}
+    </li>
+  {% endfor %}
+  </ol>
+  {% endif %}
+  {% if place.below %}
+  <ul class="below">
+  {% for level in place.below %}
+    <li><a class="marker" href="{{ url(level.node.id) }}">{{ level.markers[0].label }}</a><div>{{ words(level) }}</div></li>
+  {% endfor %}
+  </ul>
+  {% endif %}
+  {% set targets = place.node.refs|selectattr(1)|map(attribute=0)|list %}
+  {% if targets %}
+  <p class="refers">Refers to {% for target in targets %}<a href="{{ url(target) }}">{{ target }}</a>{{ ", " if not loop.last }}{% endfor %}</p>
+  {% endif %}
+  <p class="source"><a href="{{ ecfr(place.node.id) }}">Read 29 CFR {{ place.node.id }} at ecfr.gov</a></p>
+</article>

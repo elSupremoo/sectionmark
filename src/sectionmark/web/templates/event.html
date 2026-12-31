@@ -1,0 +1,4 @@
+{% if event.answer %}{% set answer = event.answer %}{% include "answer.html" %}
+{% elif event.step %}{% set step = event.step %}{% include "step.html" %}
+{% else %}<li>The checker sent a draft back. The model is correcting it.</li>
+{% endif %}

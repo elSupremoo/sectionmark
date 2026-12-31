@@ -1,0 +1,34 @@
+{% if answer.status == "answered" %}
+<h2 tabindex="-1">Answer</h2>
+<ol class="statements">
+{% for statement in answer.statements %}
+  <li>
+    <p>{{ statement.text }}</p>
+    {% for c in statement.citations %}
+    <a class="cite" href="{{ url(c.citation, c.quote) }}">{{ c.citation }}</a>
+    {% endfor %}
+  </li>
+{% endfor %}
+</ol>
+{% elif answer.status == "not_covered" %}
+<h2 tabindex="-1">Part 1910 does not answer this</h2>
+<p>{{ answer.reason }}</p>
+<p class="aside">This reason is the model's own and is not checked.</p>
+{% elif answer.status == "rejected" %}
+<h2 tabindex="-1">No answer</h2>
+<p>The model wrote an answer, but its citations did not match the regulation, so it is not shown. Try asking about one thing at a time.</p>
+{% else %}
+<h2 tabindex="-1">No answer</h2>
+<p>{{ answer.reason }}</p>
+{% endif %}
+<details class="trail">
+  <summary>How this was found</summary>
+  <ul>
+  {% for step in answer.steps %}{% include "step.html" %}{% endfor %}
+  </ul>
+  {% if answer.rejections %}
+  <p>The checker sent {{ answer.rejections|length }} draft{{ "s" if answer.rejections|length > 1 }} back:</p>
+  <ul>{% for problems in answer.rejections %}{% for problem in problems %}<li>{{ problem }}</li>{% endfor %}{% endfor %}</ul>
+  {% endif %}
+  <p>{{ answer.seconds|round|int }} seconds with {{ answer.model }}.</p>
+</details>
