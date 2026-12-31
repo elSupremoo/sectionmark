@@ -7,7 +7,7 @@ import httpx2
 import pytest
 
 from sectionmark.answer import SYSTEM, TOOLS
-from sectionmark.providers import ProviderError, Results, ToolOutput, User
+from sectionmark.providers import ProviderDown, ProviderError, Results, ToolOutput, User
 from sectionmark.providers.claude import ClaudeProvider
 from sectionmark.providers.ollama import OllamaProvider
 
@@ -178,6 +178,14 @@ def test_ollama_restart_unloads_and_loads_the_model():
         ("/api/generate", {"model": "qwen3:14b", "options": {"num_ctx": 8192}})]
 
 
+def test_ollama_tells_how_much_of_the_model_is_on_the_gpu():
+    answers = {"/api/generate": {}, "/api/version": {"version": "0.40.21"}, "/api/ps": {"models": [
+        {"name": "other:latest", "digest": "1" * 64, "size": 1, "size_vram": 1},
+        {"name": "qwen3:14b", "digest": "a" * 64, "size": 200, "size_vram": 50}]}}
+    provider = ollama(lambda r: httpx2.Response(200, json=answers[r.url.path]))
+    assert provider.details() == {"ollama": "0.40.21", "digest": "a" * 12, "share_on_gpu": 0.25}
+
+
 def refuse_connection(request):
     raise httpx2.ConnectError("refused")
 
@@ -190,5 +198,6 @@ def refuse_connection(request):
     (lambda r: httpx2.Response(200, content=b"<html>"), "could not be read"),
 ])
 def test_ollama_failures_become_plain_messages(handle, words):
-    with pytest.raises(ProviderError, match=words):
+    with pytest.raises(ProviderError, match=words) as error:
         ollama(handle).reply(SYSTEM, TOOLS, [User("?")], 30)
+    assert isinstance(error.value, ProviderDown) == ("could not be read" not in words)

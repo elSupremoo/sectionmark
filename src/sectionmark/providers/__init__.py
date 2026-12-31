@@ -1,6 +1,7 @@
 from sectionmark.config import Settings
 from sectionmark.providers.base import (
     Provider,
+    ProviderDown,
     ProviderError,
     Reply,
     Results,
@@ -9,8 +10,8 @@ from sectionmark.providers.base import (
     User,
 )
 
-__all__ = ["Provider", "ProviderError", "Reply", "Results", "ToolCall", "ToolOutput", "User",
-           "make_provider"]
+__all__ = ["Provider", "ProviderDown", "ProviderError", "Reply", "Results", "ToolCall",
+           "ToolOutput", "User", "make_provider"]
 
 
 def make_provider(settings: Settings) -> Provider:

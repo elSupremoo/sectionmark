@@ -10,6 +10,7 @@ from typing import Any
 from sectionmark.check import Draft, Quote, Statement, check, cited_node
 from sectionmark.providers.base import (
     Provider,
+    ProviderDown,
     ProviderError,
     Reply,
     Results,
@@ -109,6 +110,7 @@ class Answer:
     tokens_in: int = 0
     tokens_out: int = 0
     repeated: int = 0
+    down: bool = False  # it failed because the model could not be reached
 
     def count(self, reply: Reply) -> None:
         self.tokens_in += reply.tokens_in
@@ -184,7 +186,7 @@ class Answerer:
             try:
                 reply = self.provider.reply(SYSTEM, TOOLS, history, left)
             except ProviderError as e:
-                yield finish("failed", reason=str(e))
+                yield finish("failed", reason=str(e), down=isinstance(e, ProviderDown))
                 return
             answer.count(reply)
             history.append(reply)
@@ -212,7 +214,7 @@ class Answerer:
                     try:
                         problems = self._read_again(question, draft, answer, start)
                     except ProviderError as e:
-                        yield finish("failed", reason=str(e))
+                        yield finish("failed", reason=str(e), down=isinstance(e, ProviderDown))
                         return
                 if not problems:
                     yield finish("answered", statements=draft.statements)

@@ -8,6 +8,7 @@ import httpx2
 
 from sectionmark.providers.base import (
     Provider,
+    ProviderDown,
     ProviderError,
     Reply,
     Results,
@@ -71,25 +72,39 @@ class OllamaProvider(Provider):
         when they come back. In an evaluation they never do, and a small machine runs out.
         """
         for request in ({"keep_alive": 0}, {"options": {"num_ctx": CONTEXT}}):
-            self.client.post("/api/generate", json={"model": self.model, **request}, timeout=120)
+            self._send("/api/generate", {"model": self.model, **request}, 120)
+
+    def details(self) -> dict[str, Any]:
+        """Also shows a model that runs on the CPU because the GPU is gone or full."""
+        self.restart()
+        version = self.client.get("/api/version").json()["version"]
+        loaded = self.client.get("/api/ps").json()["models"]
+        name = self.model.removesuffix(":latest")
+        [model] = [m for m in loaded if m["name"].removesuffix(":latest") == name]
+        return {"ollama": version, "digest": model["digest"][:12],
+                "share_on_gpu": round(model["size_vram"] / model["size"], 2)}
 
     def _post(self, body: dict[str, Any], timeout: float) -> dict[str, Any]:
+        data = self._send("/api/chat", body, timeout)
+        if not isinstance(data.get("message"), dict):
+            raise ProviderError("Ollama sent a reply that could not be read.")
+        return data
+
+    def _send(self, path: str, body: dict[str, Any], timeout: float) -> dict[str, Any]:
         try:
-            response = self.client.post("/api/chat", json=body, timeout=max(timeout, 0.1))
+            response = self.client.post(path, json=body, timeout=max(timeout, 0.1))
             response.raise_for_status()
-            data = response.json()
-            data["message"]["role"]  # a reply without a message is no reply
-            return data
+            return dict(response.json())
         except httpx2.TimeoutException as e:
             raise ProviderError(f"{self.model} did not answer in time.") from e
         except httpx2.HTTPStatusError as e:
             detail = f"error {e.response.status_code}"
             if e.response.status_code == 404:
                 detail = f"not installed. Run: ollama pull {self.model}"
-            raise ProviderError(f"{self.model}: {detail}") from e
+            raise ProviderDown(f"{self.model}: {detail}") from e
         except httpx2.TransportError as e:
-            raise ProviderError("Ollama is not running on this machine.") from e
-        except (KeyError, TypeError, ValueError) as e:
+            raise ProviderDown("Ollama is not running on this machine.") from e
+        except (TypeError, ValueError) as e:
             raise ProviderError("Ollama sent a reply that could not be read.") from e
 
     @staticmethod

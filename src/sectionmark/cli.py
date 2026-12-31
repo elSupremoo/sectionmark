@@ -20,11 +20,12 @@ def main(argv: list[str] | None = None) -> int:
     changes = {name: value for name in ("store", "provider", "search_mode", "second_reading")
                if (value := getattr(args, name, None)) is not None}
     settings = dataclasses.replace(settings, **changes)
+    from sectionmark.providers import ProviderError
     from sectionmark.service import NoIndex
 
     try:
         return args.run(args, settings) or 0
-    except (NoIndex, FileNotFoundError, ValueError) as e:
+    except (NoIndex, ProviderError, FileNotFoundError, ValueError) as e:
         print(e, file=sys.stderr)
         return 1
 
@@ -187,7 +188,8 @@ def _eval_answers(args, settings: Settings) -> None:
 
     setup = conditions(QUESTIONS, answerer.toolbox.store.meta(), model=answerer.provider.name,
                        search_mode=settings.search_mode, max_steps=settings.max_steps,
-                       time_limit=settings.time_limit, second_reading=settings.second_reading)
+                       time_limit=settings.time_limit, second_reading=settings.second_reading,
+                       provider=answerer.provider.details())
     name = args.name or f"answers_{args.split}"
     journal = Journal(Path(args.out) / f"{name}.partial.jsonl", setup)
     report = evaluate(questions, answerer, journal, progress, args.restart_every)

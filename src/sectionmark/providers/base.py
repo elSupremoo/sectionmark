@@ -16,6 +16,10 @@ class ProviderError(Exception):
     """The model could not be reached or gave nothing usable. Safe to show to a user."""
 
 
+class ProviderDown(ProviderError):
+    """The service itself failed. This says nothing about how well the model answers."""
+
+
 @dataclass
 class User:
     text: str
@@ -69,3 +73,7 @@ class Provider(Protocol):
 
     def restart(self) -> None:
         """Free what a long run has piled up. Nothing to do for a model that runs elsewhere."""
+
+    def details(self) -> dict[str, Any]:
+        """What to write down about the model with the results of an evaluation."""
+        return {}

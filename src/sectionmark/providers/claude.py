@@ -6,6 +6,7 @@ import anthropic
 
 from sectionmark.providers.base import (
     Provider,
+    ProviderDown,
     ProviderError,
     Reply,
     Results,
@@ -74,19 +75,19 @@ class ClaudeProvider(Provider):
                 timeout=timeout,
             )
         except anthropic.AuthenticationError as e:
-            raise ProviderError("Claude did not accept the credentials.") from e
+            raise ProviderDown("Claude did not accept the credentials.") from e
         except anthropic.RateLimitError as e:
-            raise ProviderError("Claude's rate limit was reached. Try again later.") from e
+            raise ProviderDown("Claude's rate limit was reached. Try again later.") from e
         except anthropic.APIStatusError as e:
-            raise ProviderError(f"Claude returned an error ({e.status_code}).") from e
+            raise ProviderDown(f"Claude returned an error ({e.status_code}).") from e
         except anthropic.APITimeoutError as e:
             raise ProviderError("Claude did not answer in time.") from e
         except anthropic.APIConnectionError as e:
-            raise ProviderError("Claude could not be reached.") from e
+            raise ProviderDown("Claude could not be reached.") from e
         except TypeError as e:  # what the SDK raises when it finds no credentials at all
             if "authentication method" not in str(e):
                 raise
-            raise ProviderError("Claude has no credentials. See the README.") from e
+            raise ProviderDown("Claude has no credentials. See the README.") from e
 
     @staticmethod
     def _message(turn: Turn) -> dict[str, Any]:

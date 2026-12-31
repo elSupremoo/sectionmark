@@ -43,6 +43,12 @@ class ScriptedProvider:
         self.replies = list(replies)
         self.seen = []
 
+    def restart(self):
+        pass
+
+    def details(self):
+        return {"digest": "0"}
+
     def reply(self, system, tools, history, timeout):
         self.seen.append(list(history))
         item = self.replies.pop(0) if self.replies else Reply("...")

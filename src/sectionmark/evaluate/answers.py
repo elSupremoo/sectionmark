@@ -13,6 +13,7 @@ from sectionmark.answer import Answer, Answerer
 from sectionmark.check import normalise
 from sectionmark.evaluate.questions import Question
 from sectionmark.evaluate.retrieval import percentile, same_branch
+from sectionmark.providers import ProviderDown
 
 
 def has_fact(options: list[str], text: str) -> bool:
@@ -151,7 +152,11 @@ def evaluate(questions: list[Question], answerer: Answerer, journal: Journal | N
             if restart_every and asked % restart_every == 0:
                 answerer.provider.restart()  # not part of the time of any question
             asked += 1
-            row = score(q, answerer.ask(q.question))
+            answer = answerer.ask(q.question)
+            if answer.down:  # not the model's fault, so it is not a result
+                raise ProviderDown(f"Stopped at {q.id}. {answer.reason} Run the same command "
+                                   "again to go on from there.")
+            row = score(q, answer)
             if journal:
                 journal.add(row)
         rows.append(row)

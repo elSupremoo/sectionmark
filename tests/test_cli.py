@@ -6,6 +6,8 @@ from fakes import HashEmbedder, OverlapReranker, ScriptedProvider, call, refuse,
 
 from sectionmark import cli, service
 from sectionmark.config import Settings
+from sectionmark.evaluate.questions import Question, save
+from sectionmark.providers import ProviderDown
 from sectionmark.store import open_store
 
 CITE = "1910.147(c)(6)(i)"
@@ -72,3 +74,24 @@ def test_settings_come_from_the_environment(monkeypatch):
     settings = Settings()
     assert (settings.provider, settings.max_steps) == ("claude", 3)
     assert Settings(source="x/29cfr1910_2026-12-01.xml").edition == "2026-12-01"
+
+
+def test_eval_answers_stops_when_the_model_is_gone_and_goes_on_later(
+        index, script, tmp_path, monkeypatch, capsys):
+    questions = [Question(f"q{i}", "dev", "direct", f"How often {i}?", [CITE], [], [["yearly"]])
+                 for i in range(2)]
+    save(tmp_path / "q.jsonl", questions)
+    monkeypatch.setattr(cli, "QUESTIONS", tmp_path / "q.jsonl")
+    command = ["eval", "answers", "--store", index, "--out", str(tmp_path / "out")]
+    good = [call("open_paragraph", citation=CITE, find=""), submit((CITE, QUOTE), text="Yearly."),
+            verdict(True)]
+
+    script(*good, ProviderDown("Error 500."))
+    assert cli.main(command) == 1
+    assert "Stopped at q1. Error 500." in capsys.readouterr().err
+
+    script(*good)
+    assert cli.main(command) == 0
+    report = json.loads((tmp_path / "out" / "answers_dev.json").read_text(encoding="utf-8"))
+    assert (report["questions"], report["summary"]["right"]) == (2, 1.0)
+    assert not list((tmp_path / "out").glob("*.partial.jsonl"))
