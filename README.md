@@ -52,8 +52,9 @@ The checker is ordinary code (`check.py`). It can prove that a quote is real. It
 cannot tell whether the paragraph is about the right thing: during development
 the model answered "the heaviest box one person may lift is 200 pounds" with a
 correct quote about the strength of a crane guard. The second reading
-(`reading.py`) exists for that. It is a model's opinion, so the evaluation
-can also run without it, to show what it changes.
+(`reading.py`) exists for that. It is only as good as the model: the
+default one catches little with it (see Results). The evaluation can also run
+without it.
 
 ## Results
 
@@ -85,25 +86,59 @@ of 7 found in the top 10.
 
 ### Answers
 
-**The answers have not been measured on the test questions yet.** The 94 test
-questions have only been used to measure search.
+`qwen3:8b`, 4-bit as Ollama ships it, over the 94 test questions, run once:
 
-What exists is an unfinished run over the development questions, which were used
-to tune the prompt and the checks. Its figures say how far the tuning got, not
-how well this works on new questions. `qwen3:14b` answered 59 of the 64 before the
-graphics driver crashed:
-
-| Development questions, `qwen3:14b`, unfinished | |
+| Test questions | Result |
 | --- | --- |
-| right, of those that Part 1910 answers | 46 of 51 |
-| wrongly refused, of the same | 1 of 51 |
-| cited paragraphs that support the answer | 90% |
-| refused, of those that Part 1910 does not answer | 7 of 8 |
-| answered anyway, of the same | 0 of 8 |
-| median time for a question | 5.7 s |
+| right, of those that Part 1910 answers | 60 of 75 (80%) |
+| wrongly refused, of the same | 2 of 75 (3%) |
+| cited paragraphs that support the answer | 75% |
+| refused, of those that Part 1910 does not answer | 10 of 19 |
+| answered anyway, of the same | 6 of 19 |
+| ended without an answer, of the same | 3 of 19 |
+| median time for a question | 3.8 s |
 
-The default model is `qwen3:8b`, because the larger one leaves no room on a 12 GB
-card. It has not been measured yet.
+Four out of five is not good enough to rely on without reading the paragraph, and
+the refusals are worse. All 24 answers that did not come out right were read by
+hand. Of the 15 questions that Part 1910 answers:
+
+- 5 rest on a similar or neighbouring rule. The distance to an extinguisher for
+  gasoline was given as 75 feet, which is the rule for paper and wood. It is 50.
+- 5 are table look-ups. Two limits that are in the tables were refused as not
+  covered, and three were looked up in the wrong table: the one next to it, the one
+  for power companies, and the one for more than 600 volts.
+- 3 leave out what was asked: one half of a two-part question, a number, or
+  anything definite.
+- 2 were marked wrong by the word match. One of them is right and the other nearly.
+  The score was not changed.
+
+Of the 19 questions outside Part 1910, 6 got an answer with a real quote about
+something else. Asked how deep a trench may be before it needs protection, the
+model cited the rule for repair pits in garages. Asked for the time limit of a
+retaliation complaint, it gave the days an employer has to report lead
+measurements. Another 3 ended without an answer after the last step.
+
+The 60 answers counted as right were read too, without finding a wrong one, but 14 of
+them also cite a paragraph that is not among the accepted ones.
+
+The second reading was made for false answers like these. With this model it
+objected to 2 drafts in the whole test and let all 6 through. During development
+with `qwen3:14b` it had looked more useful. That model did better on the
+development questions, which were also used to tune the prompt and the checks:
+
+| 59 development questions, not a test | `qwen3:14b` | `qwen3:8b` |
+| --- | --- | --- |
+| right, of those that Part 1910 answers | 46 of 51 (90%) | 41 of 51 (80%) |
+| wrongly refused, of the same | 1 of 51 (2%) | 0 of 51 (0%) |
+| cited paragraphs that support the answer | 90% | 72% |
+| refused, of those that Part 1910 does not answer | 7 of 8 | 5 of 8 |
+| answered anyway, of the same | 0 of 8 | 3 of 8 |
+| ended without an answer, of the same | 1 of 8 | 0 of 8 |
+| median time for a question | 5.7 s | 4.0 s |
+
+The larger model was not run on the test questions. Its development run stopped
+after 59 of 64 when the graphics driver crashed: it leaves no room on a 12 GB card.
+`qwen3:8b` is the default for that reason only, and nothing was tuned for it.
 
 ### Where the questions come from
 
@@ -120,8 +155,8 @@ They were split before any tuning, by a hash of the section number, so that a
 section is never on both sides: 64 for development and 94 for the test. The
 search mode, prompt, checker messages and second reading were settled on the
 development questions. Search was run twice over the test questions, once with
-the headings and once without. That covers the questions that expect a paragraph
-and do not name it.
+the headings and once without, and the answers once. The search figures cover the
+questions that expect a paragraph and do not name it.
 
 Some rules are stated in more than one place. Before any test answer existed, the
 top results of three search modes were read for every question, and paragraphs
@@ -135,7 +170,7 @@ Things to know when reading the numbers:
 - One leak: before the questions were written, a search for the toluene limit
   was tried by hand and its failure led to indexing long tables row by row. A
   test question asks for the same limit.
-- With 72 questions, a difference of a few points between two rows is noise.
+- With 72 or 94 questions, a difference of a few points between two rows is noise.
 
 ## The parser
 
@@ -187,9 +222,9 @@ uv run sectionmark serve          # http://127.0.0.1:8010
 ```
 
 The model has to fit on the graphics card together with everything else that uses
-it. The download size is the minimum, and the context adds to it: `qwen3:14b`
-(9.3 GB) filled a 12 GB card during development until the graphics driver crashed.
-A smaller `SECTIONMARK_OLLAMA_CONTEXT` saves some. `ollama stop qwen3:8b` gives the
+it. `qwen3:8b` takes 5.9 GB with the default context, and a smaller
+`SECTIONMARK_OLLAMA_CONTEXT` saves some. `qwen3:14b` is a 9.3 GB download. It filled a
+12 GB card during development until the graphics driver crashed. `ollama stop qwen3:8b` gives the
 memory back at once. Ollama's process also keeps earlier prompts in main memory,
 up to 8 GB.
 
@@ -265,13 +300,14 @@ SQLite. The default mode does not use them and gives the same results on both.
 uv run sectionmark eval parser                    # against eCFR's own list of paragraphs
 uv run sectionmark eval questions                 # the question file against the text
 uv run sectionmark eval retrieval --split test
-uv run sectionmark eval answers --split test      # picks up where it stopped
+uv run sectionmark eval answers --split test      # 13 minutes for qwen3:8b, picks up where it stopped
 ```
 
 The last one keeps a local model busy for a long time, so it guards the rest of
 the computer. It does not start with less than 4 GB of graphics memory (NVIDIA) or 3 GB of main
 memory free, reads both every three seconds, and unloads the model and stops when
-one falls below its limit. `--min-free-gpu` and `--min-free-ram` change the limits.
+one falls below its limit. During the test run at least 4.5 GB of a 12 GB card and
+5.8 GB of 16 GB main memory stayed free. `--min-free-gpu` and `--min-free-ram` change the limits.
 It also rests a second between questions and reloads the model every five.
 
 ## Tests
@@ -289,8 +325,9 @@ and `uv sync --extra postgres` was done. Otherwise those 9 are skipped.
 
 ## Limits
 
-- Some answers are wrong with a correct quote next to them. That is why the page
-  shows the paragraph beside the answer.
+- One answer in five is wrong with the default model, often with a correct quote next
+  to it. That is why the page shows the paragraph beside the answer.
+- Questions that Part 1910 does not answer get a false answer too often.
 - Only Part 1910 as of one date. No construction (Part 1926), recordkeeping
   (Part 1904), state plans or OSHA's letters of interpretation.
 - Appendix text, figures and formulas are not searchable.
