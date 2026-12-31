@@ -17,7 +17,7 @@ def main(argv: list[str] | None = None) -> int:
             stream.reconfigure(encoding="utf-8")
     args = _parser().parse_args(argv)
     settings = Settings()
-    changes = {name: value for name in ("store", "provider", "search_mode")
+    changes = {name: value for name in ("store", "provider", "search_mode", "second_reading")
                if (value := getattr(args, name, None)) is not None}
     settings = dataclasses.replace(settings, **changes)
     from sectionmark.service import NoIndex
@@ -63,6 +63,9 @@ def _parser() -> argparse.ArgumentParser:
         if name == "answers":
             sub.add_argument("--provider", choices=["ollama", "claude"])
             sub.add_argument("--search-mode", dest="search_mode")
+            sub.add_argument("--without-second-reading", dest="second_reading",
+                             action="store_const", const=False,
+                             help="show what the plain checker alone lets through")
             sub.add_argument("--limit", type=int)
             sub.add_argument("--restart-every", type=int, default=5, metavar="N",
                              help="reload the local model after N questions to free memory")
@@ -89,7 +92,7 @@ def _answerer(settings: Settings):
     from sectionmark.service import open_toolbox
 
     return Answerer(open_toolbox(settings), make_provider(settings), settings.max_steps,
-                    settings.time_limit)
+                    settings.time_limit, settings.second_reading)
 
 
 def _ask(args, settings: Settings) -> int:
@@ -184,7 +187,7 @@ def _eval_answers(args, settings: Settings) -> None:
 
     setup = conditions(QUESTIONS, answerer.toolbox.store.meta(), model=answerer.provider.name,
                        search_mode=settings.search_mode, max_steps=settings.max_steps,
-                       time_limit=settings.time_limit)
+                       time_limit=settings.time_limit, second_reading=settings.second_reading)
     name = args.name or f"answers_{args.split}"
     journal = Journal(Path(args.out) / f"{name}.partial.jsonl", setup)
     report = evaluate(questions, answerer, journal, progress, args.restart_every)

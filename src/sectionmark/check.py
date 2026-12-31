@@ -6,6 +6,7 @@ Each of these can be tested without asking a model, so it is tested here, and an
 answer that fails is not shown.
 
 What this cannot test: whether a statement follows from the words it quotes.
+That is left to the second reading, in reading.py.
 """
 
 from __future__ import annotations
@@ -76,10 +77,24 @@ def locate(quote: str, text: str) -> tuple[int, int] | None:
     return origin[start], origin[start + len(wanted) - 1] + 1
 
 
-def check_quote(c: Quote, opened: Container[str] | None, store: Store) -> str | None:
-    """What is wrong with one citation, or None. Pass opened=None if nobody kept track."""
+def cited_node(c: Quote, store: Store) -> Node | None:
+    """The paragraph a citation means.
+
+    Definitions have no marker. The regulation's own way to cite one is by the paragraph that
+    holds the list, 1910.134(b), so that is accepted and the quote tells which one is meant.
+    """
     node_id = citation.parse(c.citation)
     node = store.resolve(node_id) if node_id else None
+    if node and c.quote.strip() and locate(c.quote, node.full_text) is None:
+        for child in store.children(node.id):
+            if child.kind == "definition" and locate(c.quote, child.full_text):
+                return child
+    return node
+
+
+def check_quote(c: Quote, opened: Container[str] | None, store: Store) -> str | None:
+    """What is wrong with one citation, or None. Pass opened=None if nobody kept track."""
+    node = cited_node(c, store)
     if node is None:
         return f'"{c.citation}" is not a paragraph of Part 1910.'
     if opened is not None and node.id not in opened:

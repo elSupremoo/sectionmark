@@ -16,7 +16,7 @@
 <p class="aside">This reason is the model's own and is not checked.</p>
 {% elif answer.status == "rejected" %}
 <h2 tabindex="-1">No answer</h2>
-<p>The model wrote an answer, but its citations did not match the regulation, so it is not shown. Try asking about one thing at a time.</p>
+<p>{{ answer.reason }} Try asking about one thing at a time.</p>
 {% else %}
 <h2 tabindex="-1">No answer</h2>
 <p>{{ answer.reason }}</p>

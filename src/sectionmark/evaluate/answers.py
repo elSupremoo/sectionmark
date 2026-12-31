@@ -56,7 +56,8 @@ def _reason(problem: str) -> str:
     for words, name in (("is not a paragraph", "paragraph does not exist"),
                         ("was not opened", "paragraph was not opened"),
                         ("is not in the text", "quote is not in the paragraph"),
-                        ("too short", "quote too short"), ("no citation", "no citation")):
+                        ("too short", "quote too short"),
+                        ("Second reading", "second reading objected"), ("no citation", "no citation")):
         if words in problem:
             return name
     return "other"

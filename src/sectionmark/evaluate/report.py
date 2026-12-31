@@ -63,7 +63,8 @@ def answers_markdown(report: dict) -> str:
              "wrongly_refused", "correctly_refused", "first_draft_rejected"]
     return "\n\n".join([
         f"Answers, {report['split']} split, {report['questions']} questions, "
-        f"{report['conditions']['model']}, search mode {report['conditions']['search_mode']}. "
+        f"{report['conditions']['model']}, search mode {report['conditions']['search_mode']}, "
+        f"second reading {'on' if report['conditions']['second_reading'] else 'off'}. "
         f"Commit {report['conditions']['commit']}, {report['conditions']['date']}.",
         table(["measure", "value"], [[k, v] for k, v in plain.items()]),
         "Why the checker rejected drafts:",

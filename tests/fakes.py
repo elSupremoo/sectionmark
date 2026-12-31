@@ -61,5 +61,9 @@ def submit(*pairs, text="A statement."):
                 statements=[{"text": text, "citations": citations}])
 
 
+def verdict(ok, reason="Same subject."):
+    return call("give_verdict", reason=reason, same_subject=ok, supported=ok)
+
+
 def refuse(reason="Not covered."):
     return call("submit_answer", answered=False, statements=[], reason=reason)

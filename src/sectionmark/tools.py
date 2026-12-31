@@ -96,6 +96,14 @@ class Toolbox:
             lines.append("It refers to: " + "; ".join(targets))
         return ToolResult("\n".join(lines), opened, shown)
 
+    def in_place(self, cite: str, quote: str) -> str:
+        """A paragraph with what is above it and the title of its section, without the rest."""
+        node = self._node(cite)
+        above = [f"{a.id}: {a.full_text}" for a in self.store.ancestors(node)
+                 if a.kind != "section" and a.full_text]
+        text = self._table(node, quote) if node.kind == "table" else self._text(node)
+        return "\n".join([f"Section: {self._section_title(node)}", *above, f"{node.id}: {text}"])
+
     def follow_reference(self, cite: str, reference: str) -> ToolResult:
         """Open what a paragraph refers to, for example "paragraph (c)(1) of this section"."""
         node = self._node(cite)

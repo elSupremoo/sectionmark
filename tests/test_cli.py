@@ -2,7 +2,7 @@ import json
 
 import pytest
 from conftest import SOURCE, fill
-from fakes import HashEmbedder, OverlapReranker, ScriptedProvider, call, refuse, submit
+from fakes import HashEmbedder, OverlapReranker, ScriptedProvider, call, refuse, submit, verdict
 
 from sectionmark import cli, service
 from sectionmark.config import Settings
@@ -33,7 +33,8 @@ def script(monkeypatch):
 
 
 def test_ask_prints_the_answer_with_its_citation(index, script, capsys):
-    script(call("open_paragraph", citation=CITE, find=""), submit((CITE, QUOTE), text="Yearly."))
+    script(call("open_paragraph", citation=CITE, find=""), submit((CITE, QUOTE), text="Yearly."),
+           verdict(True))
     assert cli.main(["ask", "How often?", "--store", index]) == 0
     out = capsys.readouterr().out
     assert "Yearly." in out

@@ -27,6 +27,8 @@ class Settings:
     max_steps: int = field(default_factory=lambda: int(_env("MAX_STEPS", "8")))
     time_limit: float = field(default_factory=lambda: float(_env("TIME_LIMIT", "180")))
 
+    second_reading: bool = field(default_factory=lambda: _env("SECOND_READING", "on") != "off")
+
     @property
     def edition(self) -> str:
         """The date in the source file's name: the day the text was in force."""

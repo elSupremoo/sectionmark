@@ -1,6 +1,6 @@
 import pytest
 
-from sectionmark.check import Draft, Quote, Statement, check, locate, normalise
+from sectionmark.check import Draft, Quote, Statement, check, cited_node, locate, normalise
 
 CITE = "1910.147(c)(6)(i)"
 TEXT = "The employer shall conduct a periodic inspection of the energy control procedure"
@@ -40,6 +40,15 @@ def test_the_message_names_the_paragraph_that_has_the_words(store):
     assert "It is in 1910.147(c)(6)(i)." in problem
     [problem] = check(draft(parent, quote=TEXT.replace("energy", "power")), {parent}, store)
     assert "1910.147(c)(6)(i) begins like it" in problem
+
+
+def test_a_definition_is_cited_by_the_paragraph_that_holds_it(store):
+    term = '1910.147(b) "Affected employee"'
+    quote = store.get(term).full_text[:80]
+    assert check(draft("1910.147(b)", quote), {"1910.147(b)", term}, store) == []
+    assert cited_node(Quote("1910.147(b)", quote), store).id == term
+    [problem] = check(draft("1910.147(b)", quote), {"1910.147(b)"}, store)
+    assert f"{term} was not opened" in problem
 
 
 def test_a_changed_word_is_caught(store):

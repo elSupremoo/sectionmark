@@ -7,17 +7,18 @@ from collections.abc import Iterator
 from dataclasses import asdict, dataclass, field
 from typing import Any
 
-from sectionmark import citation
-from sectionmark.check import Draft, Quote, Statement, check
+from sectionmark.check import Draft, Quote, Statement, check, cited_node
 from sectionmark.providers.base import (
     Provider,
     ProviderError,
+    Reply,
     Results,
     ToolCall,
     ToolOutput,
     ToolSpec,
     User,
 )
+from sectionmark.reading import objection
 from sectionmark.tools import Toolbox, ToolError, ToolResult
 
 MAX_REPAIRS = 2  # drafts the checker may send back before the run ends without an answer
@@ -109,6 +110,11 @@ class Answer:
     tokens_out: int = 0
     repeated: int = 0
 
+    def count(self, reply: Reply) -> None:
+        self.tokens_in += reply.tokens_in
+        self.tokens_out += reply.tokens_out
+        self.repeated += reply.repeated
+
     def as_dict(self) -> dict[str, Any]:
         return asdict(self)
 
@@ -140,8 +146,8 @@ def read_draft(arguments: dict[str, Any]) -> Draft:
 
 class Answerer:
     def __init__(self, toolbox: Toolbox, provider: Provider, max_steps: int = 8,
-                 time_limit: float = 180.0):
-        self.toolbox, self.provider = toolbox, provider
+                 time_limit: float = 180.0, second_reading: bool = False):
+        self.toolbox, self.provider, self.second_reading = toolbox, provider, second_reading
         self.max_steps, self.time_limit = max_steps, time_limit
 
     def ask(self, question: str) -> Answer:
@@ -180,9 +186,7 @@ class Answerer:
             except ProviderError as e:
                 yield finish("failed", reason=str(e))
                 return
-            answer.tokens_in += reply.tokens_in
-            answer.tokens_out += reply.tokens_out
-            answer.repeated += reply.repeated
+            answer.count(reply)
             history.append(reply)
             last = number == self.max_steps - 1
             if not reply.calls:
@@ -199,20 +203,26 @@ class Answerer:
                     continue
                 draft = read_draft(call.arguments)
                 problems = check(draft, opened, self.toolbox.store)
-                if not problems and draft.answered:
-                    for quote in (c for s in draft.statements for c in s.citations):
-                        quote.citation = self.toolbox.store.resolve(
-                            citation.parse(quote.citation)).id
-                    yield finish("answered", statements=draft.statements)
+                if not problems and not draft.answered:
+                    yield finish("not_covered", reason=draft.reason)
                     return
                 if not problems:
-                    yield finish("not_covered", reason=draft.reason)
+                    for quote in (c for s in draft.statements for c in s.citations):
+                        quote.citation = cited_node(quote, self.toolbox.store).id
+                    try:
+                        problems = self._read_again(question, draft, answer, start)
+                    except ProviderError as e:
+                        yield finish("failed", reason=str(e))
+                        return
+                if not problems:
+                    yield finish("answered", statements=draft.statements)
                     return
                 answer.rejections.append(problems)
                 yield Event("rejected", problems=problems)
                 if len(answer.rejections) > MAX_REPAIRS:
                     yield finish("rejected", problems=problems,
-                                 reason="The citations could not be confirmed.")
+                                 reason="The model wrote an answer, but the paragraphs it cites "
+                                 "do not support it, so it is not shown.")
                     return
                 outputs.append(ToolOutput(call.id, call.name, "Not accepted. " + " ".join(problems)
                                           + " Correct this and submit again.", True))
@@ -220,6 +230,15 @@ class Answerer:
                 outputs[-1].text += "\n\nNo tools are left. Call submit_answer now."
             history.append(Results(outputs))
         yield finish("failed", reason="No answer within the step limit.")
+
+    def _read_again(self, question: str, draft: Draft, answer: Answer, start: float) -> list[str]:
+        if not self.second_reading:
+            return []
+        left = self.time_limit - (time.monotonic() - start)
+        reason, reply = objection(question, draft, self.toolbox, self.provider, left)
+        answer.count(reply)
+        return [f"Second reading: {reason} Find a paragraph that answers the question, or set "
+                "answered to false."] if reason else []
 
     def _use(self, call: ToolCall, opened: dict[str, None]) -> tuple[Step, ToolOutput]:
         """Run one tool. A mistake by the model becomes a message to it, not an exception."""
