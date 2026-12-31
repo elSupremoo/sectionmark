@@ -35,6 +35,7 @@ class Reply:
     raw: Any = None  # the reply in the provider's own form, sent back unchanged
     tokens_in: int = 0
     tokens_out: int = 0
+    repeated: int = 0  # requests made again because the first reply was unusable
 
 
 @dataclass

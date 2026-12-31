@@ -139,6 +139,31 @@ def test_ollama_round_trip():
     assert sent[0]["options"]["num_ctx"] == 8192
 
 
+def test_ollama_repeats_a_lost_call_within_the_schema():
+    sent = []
+
+    def handle(request):
+        sent.append(json.loads(request.content))
+        text = "" if len(sent) == 1 else '{"name": "search", "arguments": {"query": "noise"}}'
+        return httpx2.Response(200, json={"message": {"role": "assistant", "content": text},
+                                          "prompt_eval_count": 5, "eval_count": 20})
+
+    reply = ollama(handle).reply(SYSTEM, TOOLS, [User("?")], 30)
+    assert [(c.name, c.arguments) for c in reply.calls] == [("search", {"query": "noise"})]
+    assert (reply.text, reply.repeated, reply.tokens_out) == ("", 1, 40)
+    assert "format" not in sent[0]
+    shapes = sent[1]["format"]["anyOf"]
+    assert [s["properties"]["name"]["const"] for s in shapes] == [t.name for t in TOOLS]
+
+
+def test_ollama_gives_up_when_the_repeated_call_is_cut_off():
+    replies = iter(["", '{"name": "sea'])
+    handle = lambda r: httpx2.Response(200, json={  # noqa: E731
+        "message": {"role": "assistant", "content": next(replies)}, "eval_count": 20})
+    with pytest.raises(ProviderError, match="could not be read"):
+        ollama(handle).reply(SYSTEM, TOOLS, [User("?")], 30)
+
+
 def refuse_connection(request):
     raise httpx2.ConnectError("refused")
 

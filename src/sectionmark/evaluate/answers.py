@@ -32,6 +32,7 @@ def score(question: Question, answer: Answer) -> dict:
         "statements": [s.text for s in answer.statements], "reason": answer.reason,
         "rejections": answer.rejections, "steps": [f"{s.tool}: {s.summary}" for s in answer.steps],
         "seconds": answer.seconds, "tokens_in": answer.tokens_in, "tokens_out": answer.tokens_out,
+        "repeated": answer.repeated,
     }
     if question.expected and answer.status == "answered":
         fine = question.expected + question.also_ok
@@ -42,6 +43,7 @@ def score(question: Question, answer: Answer) -> dict:
         row["branch_recall"] = statistics.fmean(
             any(same_branch(c, e) for c in cited) for e in question.expected)
         row["facts"] = all(has_fact(options, text) for options in question.facts)
+        row["right"] = row["facts"] and any(same_branch(c, f) for c in cited for f in fine)
     return row
 
 
@@ -61,8 +63,11 @@ def _reason(problem: str) -> str:
 
 
 def summarise(rows: list[dict]) -> dict:
-    """Precision, recall and facts are over the questions that got an answer. `right` is over
-    all answerable questions, so a refusal or a rejected answer counts against it."""
+    """Precision, recall and facts are over the questions that got an answer.
+
+    `right` is over all answerable questions, so a refusal or a rejected answer counts against
+    it. An answer is right if it has the facts and cites a paragraph that supports them.
+    """
     inside = [r for r in rows if r["kind"] != "outside"]
     outside = [r for r in rows if r["kind"] == "outside"]
     answered = [r for r in inside if r["status"] == "answered"]
@@ -76,7 +81,7 @@ def summarise(rows: list[dict]) -> dict:
         "answerable": len(inside),
         "outside": len(outside),
         "answered": share(answered, inside),
-        "right": share([r for r in answered if r["facts"] and r["branch_recall"] == 1], inside),
+        "right": share([r for r in answered if r["right"]], inside),
         "facts": _mean(answered, "facts"),
         "citation_precision": _mean(answered, "precision"),
         "citation_recall": _mean(answered, "recall"),
@@ -93,6 +98,7 @@ def summarise(rows: list[dict]) -> dict:
         "median_seconds": statistics.median(seconds),
         "p95_seconds": percentile(seconds, 0.95),
         "median_tokens_in": statistics.median(r["tokens_in"] for r in rows),
+        "repeated_requests": sum(r["repeated"] for r in rows),
         "median_tool_calls": statistics.median(len(r["steps"]) for r in rows),
     }
 
@@ -109,7 +115,7 @@ class Journal:
         self.rows: dict[str, dict] = {}
         if path.exists():
             first, *lines = path.read_text(encoding="utf-8").splitlines() or [""]
-            if first and json.loads(first) != conditions:
+            if first and self._setup(json.loads(first)) != self._setup(conditions):
                 raise ValueError(f"{path} belongs to a run under other conditions. Delete it to "
                                  "start again.")
             for line in lines:
@@ -121,6 +127,10 @@ class Journal:
         path.parent.mkdir(parents=True, exist_ok=True)
         whole = [json.dumps(r, ensure_ascii=False) for r in (conditions, *self.rows.values())]
         path.write_text("\n".join(whole) + "\n", encoding="utf-8", newline="\n")
+
+    @staticmethod
+    def _setup(conditions: dict) -> dict:
+        return {k: v for k, v in conditions.items() if k != "date"}  # a run may pass midnight
 
     def add(self, row: dict) -> None:
         self.rows[row["id"]] = row

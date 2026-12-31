@@ -129,7 +129,8 @@ def test_a_run_that_stops_goes_on_where_it_was(tmp_path):
 
 def test_rows_from_another_setup_are_not_mixed_in(tmp_path):
     path = tmp_path / "answers.partial.jsonl"
-    Journal(path, {"model": "a"})
+    Journal(path, {"model": "a", "date": "2026-12-30"})
+    Journal(path, {"model": "a", "date": "2026-12-31"})
     with pytest.raises(ValueError, match="other conditions"):
         Journal(path, {"model": "b"})
 

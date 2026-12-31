@@ -106,6 +106,7 @@ class Answer:
     seconds: float = 0.0
     tokens_in: int = 0
     tokens_out: int = 0
+    repeated: int = 0
 
     def as_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -180,6 +181,7 @@ class Answerer:
                 return
             answer.tokens_in += reply.tokens_in
             answer.tokens_out += reply.tokens_out
+            answer.repeated += reply.repeated
             history.append(reply)
             last = number == self.max_steps - 1
             if not reply.calls:
