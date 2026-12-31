@@ -1,0 +1,1438 @@
+{
+ "split": "test",
+ "questions": 72,
+ "modes": {
+  "bm25": {
+   "recall@1": 0.375,
+   "recall@5": 0.5416666666666666,
+   "recall@10": 0.6458333333333334,
+   "recall@20": 0.7291666666666666,
+   "branch_recall@10": 0.6458333333333334,
+   "mrr@20": 0.46473810321849535,
+   "median_ms": 15.523400041274726,
+   "p95_ms": 39.814000017941
+  },
+  "vector": {
+   "recall@1": 0.4930555555555556,
+   "recall@5": 0.8472222222222222,
+   "recall@10": 0.9305555555555556,
+   "recall@20": 0.9444444444444444,
+   "branch_recall@10": 0.9305555555555556,
+   "mrr@20": 0.6478780864197531,
+   "median_ms": 11.341849924065173,
+   "p95_ms": 13.732500141486526
+  },
+  "hybrid": {
+   "recall@1": 0.4930555555555556,
+   "recall@5": 0.7708333333333334,
+   "recall@10": 0.8125,
+   "recall@20": 0.9027777777777778,
+   "branch_recall@10": 0.8402777777777778,
+   "mrr@20": 0.6182226973280894,
+   "median_ms": 22.79590000398457,
+   "p95_ms": 41.92600003443658
+  },
+  "vector+rerank": {
+   "recall@1": 0.5833333333333334,
+   "recall@5": 0.8263888888888888,
+   "recall@10": 0.9166666666666666,
+   "recall@20": 0.9444444444444444,
+   "branch_recall@10": 0.9305555555555556,
+   "mrr@20": 0.6997830223707416,
+   "median_ms": 287.2113499324769,
+   "p95_ms": 396.04190015234053
+  },
+  "hybrid+rerank": {
+   "recall@1": 0.5833333333333334,
+   "recall@5": 0.8263888888888888,
+   "recall@10": 0.875,
+   "recall@20": 0.9444444444444444,
+   "branch_recall@10": 0.8888888888888888,
+   "mrr@20": 0.6965297298017886,
+   "median_ms": 297.50394995789975,
+   "p95_ms": 391.49639988318086
+  }
+ },
+ "per_question": {
+  "q001": {
+   "question": "How often do we have to inspect our lockout procedures?",
+   "bm25": [
+    5
+   ],
+   "vector": [
+    3
+   ],
+   "hybrid": [
+    3
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q002": {
+   "question": "Who is allowed to take a lock off a machine after the work is finished?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    10
+   ],
+   "hybrid": [
+    null
+   ],
+   "vector+rerank": [
+    4
+   ],
+   "hybrid+rerank": [
+    4
+   ]
+  },
+  "q003": {
+   "question": "What do we have to write down to show that lockout training was done?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q004": {
+   "question": "How many workers can one operations lock cover if a whole crew services a press? What does each of them have to do with their own lock?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    null
+   ],
+   "hybrid": [
+    null
+   ],
+   "vector+rerank": [
+    null
+   ],
+   "hybrid+rerank": [
+    null
+   ]
+  },
+  "q005": {
+   "question": "How far apart should the rungs be on a ladder in our shop?",
+   "bm25": [
+    3
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    2
+   ],
+   "vector+rerank": [
+    3
+   ],
+   "hybrid+rerank": [
+    3
+   ]
+  },
+  "q006": {
+   "question": "How far does an extension ladder have to stick up past the edge of the roof we climb onto?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    9
+   ],
+   "hybrid": [
+    null
+   ],
+   "vector+rerank": [
+    6
+   ],
+   "hybrid+rerank": [
+    6
+   ]
+  },
+  "q007": {
+   "question": "Can someone stand on the very top step of a stepladder?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    2
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q008": {
+   "question": "When do ladders have to be checked for damage?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    17
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q009": {
+   "question": "What should happen to a ladder with a cracked rail?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    14
+   ],
+   "vector+rerank": [
+    6
+   ],
+   "hybrid+rerank": [
+    8
+   ]
+  },
+  "q014": {
+   "question": "Can workers blow chips off a machine with shop air?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    4
+   ],
+   "hybrid": [
+    4
+   ],
+   "vector+rerank": [
+    9
+   ],
+   "hybrid+rerank": [
+    13
+   ]
+  },
+  "q015": {
+   "question": "How close does the tool rest have to be to the wheel on a bench grinder?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q016": {
+   "question": "What is a ring test and when is it done?",
+   "bm25": [
+    9
+   ],
+   "vector": [
+    2
+   ],
+   "hybrid": [
+    2
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q030": {
+   "question": "Who pays when a worker loses their safety glasses?",
+   "bm25": [
+    17
+   ],
+   "vector": [
+    2
+   ],
+   "hybrid": [
+    3
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q031": {
+   "question": "Does the company have to buy steel toe boots for everyone?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q032": {
+   "question": "One of our welders wears prescription glasses. What eye protection works for that?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    5
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q041": {
+   "question": "How far can a worker have to walk to reach an extinguisher for a paper or wood fire?",
+   "bm25": [
+    12
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q042": {
+   "question": "How often do fire extinguishers get a visual check?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    2
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    4
+   ],
+   "hybrid+rerank": [
+    4
+   ]
+  },
+  "q043": {
+   "question": "How often do employees who may use extinguishers need to be taught about them?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    4
+   ],
+   "hybrid": [
+    14
+   ],
+   "vector+rerank": [
+    2
+   ],
+   "hybrid+rerank": [
+    3
+   ]
+  },
+  "q044": {
+   "question": "We work with battery acid. Do we need an eyewash?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    null
+   ],
+   "hybrid": [
+    null
+   ],
+   "vector+rerank": [
+    null
+   ],
+   "hybrid+rerank": [
+    null
+   ]
+  },
+  "q045": {
+   "question": "There is no clinic near our plant. What does that mean for first aid?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q046": {
+   "question": "How much flammable liquid can go in one storage cabinet?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q047": {
+   "question": "How far do oxygen cylinders have to be from acetylene cylinders in storage?",
+   "bm25": [
+    13
+   ],
+   "vector": [
+    2
+   ],
+   "hybrid": [
+    3
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q048": {
+   "question": "What is the highest pressure acetylene may be used at?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q052": {
+   "question": "How soon after starting must a nurse be offered the hepatitis B shot?",
+   "bm25": [
+    3
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q053": {
+   "question": "May staff recap a used needle?",
+   "bm25": [
+    4
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q054": {
+   "question": "How often does the exposure control plan for blood hazards get reviewed?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q055": {
+   "question": "How long must employee medical records be kept?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    4
+   ],
+   "hybrid": [
+    4
+   ],
+   "vector+rerank": [
+    4
+   ],
+   "hybrid+rerank": [
+    4
+   ]
+  },
+  "q056": {
+   "question": "An employee asks to see their exposure records. How many days do we have?",
+   "bm25": [
+    2
+   ],
+   "vector": [
+    3
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q057": {
+   "question": "How soon must a process safety incident investigation start?",
+   "bm25": [
+    3
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q058": {
+   "question": "How often does a process hazard analysis have to be redone?",
+   "bm25": [
+    2
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q060": {
+   "question": "How many turns should you open an acetylene cylinder valve?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q061": {
+   "question": "Our bridge crane sat unused for eight months. What has to happen before we use it?",
+   "bm25": [
+    7
+   ],
+   "vector": [
+    2
+   ],
+   "hybrid": [
+    3
+   ],
+   "vector+rerank": [
+    2
+   ],
+   "hybrid+rerank": [
+    2
+   ]
+  },
+  "q063": {
+   "question": "How far from an open flame do you need to be when you refuel a chain saw in the woods?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q064": {
+   "question": "How big do the letters on an exit sign have to be?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q065": {
+   "question": "Can we lock an exit door from the inside after hours?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    2
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    2
+   ],
+   "hybrid+rerank": [
+    2
+   ]
+  },
+  "q066": {
+   "question": "How many exit routes does a building need?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    3
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    2
+   ],
+   "hybrid+rerank": [
+    2
+   ]
+  },
+  "q067": {
+   "question": "Our office has eight people. Does the emergency plan have to be on paper?",
+   "bm25": [
+    7
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q068": {
+   "question": "How far must a labor camp kitchen be from livestock?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q070": {
+   "question": "What color should emergency stop buttons be?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q071": {
+   "question": "How far away must you be able to read the word Danger on a tag?",
+   "bm25": [
+    12
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    4
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q072": {
+   "question": "What airborne lead level are workers not allowed to go over?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    4
+   ],
+   "hybrid": [
+    15
+   ],
+   "vector+rerank": [
+    2
+   ],
+   "hybrid+rerank": [
+    2
+   ]
+  },
+  "q074": {
+   "question": "What is the 30 minute limit for asbestos fibers?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q075": {
+   "question": "What short-term limit applies to benzene?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q076": {
+   "question": "What is the eight hour limit for formaldehyde?",
+   "bm25": [
+    2
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q078": {
+   "question": "At a power generation plant, how often is the energy control procedure inspected?",
+   "bm25": [
+    6
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    3
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q080": {
+   "question": "How far can a worker be from an extinguisher where gasoline is handled?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    2
+   ],
+   "hybrid": [
+    3
+   ],
+   "vector+rerank": [
+    3
+   ],
+   "hybrid+rerank": [
+    3
+   ]
+  },
+  "q082": {
+   "question": "How often are powered window cleaning platforms given a maintenance inspection?",
+   "bm25": [
+    7
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    3
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q083": {
+   "question": "How long must blood lead monitoring medical records be kept?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    8
+   ],
+   "hybrid": [
+    null
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q087": {
+   "question": "How far apart can the steps of a manhole be?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q088": {
+   "question": "What is the smallest clear width of a rung on a portable ladder?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    5
+   ],
+   "hybrid": [
+    3
+   ],
+   "vector+rerank": [
+    5
+   ],
+   "hybrid+rerank": [
+    5
+   ]
+  },
+  "q089": {
+   "question": "In a repair garage pit 8 feet deep, do we need guardrails?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    3
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    4
+   ],
+   "hybrid+rerank": [
+    4
+   ]
+  },
+  "q090": {
+   "question": "From what height is fall protection needed on an open-sided work floor?",
+   "bm25": [
+    20
+   ],
+   "vector": [
+    9
+   ],
+   "hybrid": [
+    3
+   ],
+   "vector+rerank": [
+    12
+   ],
+   "hybrid+rerank": [
+    11
+   ]
+  },
+  "q091": {
+   "question": "How soon must a worker with blood lead over 40 be told?",
+   "bm25": [
+    4
+   ],
+   "vector": [
+    2
+   ],
+   "hybrid": [
+    2
+   ],
+   "vector+rerank": [
+    3
+   ],
+   "hybrid+rerank": [
+    3
+   ]
+  },
+  "q092": {
+   "question": "How often do people trained to operate a chemical process need a refresher?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q096": {
+   "question": "What is the difference between an affected and an authorized employee under lockout?",
+   "bm25": [
+    null,
+    7
+   ],
+   "vector": [
+    4,
+    1
+   ],
+   "hybrid": [
+    6,
+    1
+   ],
+   "vector+rerank": [
+    4,
+    1
+   ],
+   "hybrid+rerank": [
+    4,
+    1
+   ]
+  },
+  "q097": {
+   "question": "How large does a gap in the floor have to be before it is called a hole?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q098": {
+   "question": "What roof slope counts as low-slope?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q100": {
+   "question": "What does immediate use mean for a chemical poured into an unlabeled bottle?",
+   "bm25": [
+    7
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    2
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q101": {
+   "question": "Which signal words can appear on a chemical label, and which is worse?",
+   "bm25": [
+    2
+   ],
+   "vector": [
+    2
+   ],
+   "hybrid": [
+    2
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q102": {
+   "question": "What is regulated waste in a medical lab?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    9
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q105": {
+   "question": "What is the permissible exposure limit for toluene?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    10
+   ],
+   "hybrid": [
+    null
+   ],
+   "vector+rerank": [
+    10
+   ],
+   "hybrid+rerank": [
+    11
+   ]
+  },
+  "q106": {
+   "question": "What is the PEL for acetone?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    12
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    19
+   ],
+   "hybrid+rerank": [
+    11
+   ]
+  },
+  "q107": {
+   "question": "How many ppm of ammonia is allowed over eight hours?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    4
+   ],
+   "hybrid": [
+    4
+   ],
+   "vector+rerank": [
+    9
+   ],
+   "hybrid+rerank": [
+    17
+   ]
+  },
+  "q108": {
+   "question": "What is the ceiling limit for hydrogen sulfide?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q111": {
+   "question": "How often does a carbon dioxide extinguisher get a hydrostatic test?",
+   "bm25": [
+    4
+   ],
+   "vector": [
+    null
+   ],
+   "hybrid": [
+    11
+   ],
+   "vector+rerank": [
+    null
+   ],
+   "hybrid+rerank": [
+    null
+   ]
+  },
+  "q113": {
+   "question": "How close may a qualified electrician get to a 12 kV line?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    null
+   ],
+   "hybrid": [
+    null
+   ],
+   "vector+rerank": [
+    null
+   ],
+   "hybrid+rerank": [
+    null
+   ]
+  },
+  "q114": {
+   "question": "How much clear space must there be in front of a 480 volt panel facing a grounded wall?",
+   "bm25": [
+    10
+   ],
+   "vector": [
+    3
+   ],
+   "hybrid": [
+    4
+   ],
+   "vector+rerank": [
+    2
+   ],
+   "hybrid+rerank": [
+    2
+   ]
+  },
+  "q115": {
+   "question": "How often are overhead crane hooks inspected, and how close together are the periodic inspections?",
+   "bm25": [
+    1,
+    2
+   ],
+   "vector": [
+    4,
+    1
+   ],
+   "hybrid": [
+    2,
+    1
+   ],
+   "vector+rerank": [
+    3,
+    1
+   ],
+   "hybrid+rerank": [
+    3,
+    1
+   ]
+  },
+  "q117": {
+   "question": "How long do we keep medical records and how long do we keep exposure records?",
+   "bm25": [
+    null,
+    null
+   ],
+   "vector": [
+    4,
+    6
+   ],
+   "hybrid": [
+    15,
+    18
+   ],
+   "vector+rerank": [
+    9,
+    7
+   ],
+   "hybrid+rerank": [
+    8,
+    6
+   ]
+  },
+  "q118": {
+   "question": "For fire extinguishers, how often is the visual check and how often is the maintenance check?",
+   "bm25": [
+    1,
+    2
+   ],
+   "vector": [
+    2,
+    1
+   ],
+   "hybrid": [
+    1,
+    2
+   ],
+   "vector+rerank": [
+    3,
+    2
+   ],
+   "hybrid+rerank": [
+    3,
+    2
+   ]
+  },
+  "q119": {
+   "question": "If the person who put on the lock went home, how can we take it off?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    4
+   ],
+   "hybrid": [
+    8
+   ],
+   "vector+rerank": [
+    4
+   ],
+   "hybrid+rerank": [
+    4
+   ]
+  },
+  "q120": {
+   "question": "What fall protection does a 30 foot fixed ladder built in 2020 need, and when must the old caged ones be upgraded?",
+   "bm25": [
+    15,
+    18
+   ],
+   "vector": [
+    9,
+    5
+   ],
+   "hybrid": [
+    11,
+    10
+   ],
+   "vector+rerank": [
+    2,
+    7
+   ],
+   "hybrid+rerank": [
+    2,
+    7
+   ]
+  }
+ },
+ "by_kind": {
+  "direct": {
+   "questions": 40,
+   "bm25": 0.65,
+   "vector": 0.95,
+   "hybrid": 0.825,
+   "vector+rerank": 0.95,
+   "hybrid+rerank": 0.925
+  },
+  "near_miss": {
+   "questions": 14,
+   "bm25": 0.7142857142857143,
+   "vector": 1.0,
+   "hybrid": 0.8571428571428571,
+   "vector+rerank": 0.9285714285714286,
+   "hybrid+rerank": 0.9285714285714286
+  },
+  "definition": {
+   "questions": 6,
+   "bm25": 0.75,
+   "vector": 1.0,
+   "hybrid": 1.0,
+   "vector+rerank": 1.0,
+   "hybrid+rerank": 1.0
+  },
+  "table": {
+   "questions": 7,
+   "bm25": 0.5714285714285714,
+   "vector": 0.5714285714285714,
+   "hybrid": 0.5714285714285714,
+   "vector+rerank": 0.5714285714285714,
+   "hybrid+rerank": 0.2857142857142857
+  },
+  "multi": {
+   "questions": 5,
+   "bm25": 0.4,
+   "vector": 1.0,
+   "hybrid": 0.7,
+   "vector+rerank": 1.0,
+   "hybrid+rerank": 1.0
+  }
+ },
+ "conditions": {
+  "date": "2026-12-30",
+  "commit": "f42ac42",
+  "uncommitted_changes": false,
+  "questions_sha256": "408be13ca66cc236",
+  "index": {
+   "source": "29cfr1910_2026-12-01.xml",
+   "source_sha256": "fac44d3d7fc630e324da02cd21efab5393e086830ebb348d83e531d921c6d0bb",
+   "edition": "2026-12-01",
+   "embedder": "BAAI/bge-small-en-v1.5",
+   "context": "headings",
+   "nodes": "18791",
+   "passages": "17495"
+  },
+  "python": "3.13.14",
+  "reranker": "Xenova/ms-marco-MiniLM-L-6-v2"
+ }
+}

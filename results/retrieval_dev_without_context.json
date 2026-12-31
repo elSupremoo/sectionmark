@@ -1,0 +1,1032 @@
+{
+ "split": "dev",
+ "questions": 50,
+ "modes": {
+  "bm25": {
+   "recall@1": 0.24,
+   "recall@5": 0.49,
+   "recall@10": 0.61,
+   "recall@20": 0.68,
+   "branch_recall@10": 0.64,
+   "mrr@20": 0.3585740174857822,
+   "median_ms": 8.61024996265769,
+   "p95_ms": 17.47990003786981
+  },
+  "vector": {
+   "recall@1": 0.34,
+   "recall@5": 0.68,
+   "recall@10": 0.75,
+   "recall@20": 0.81,
+   "branch_recall@10": 0.77,
+   "mrr@20": 0.4768849206349206,
+   "median_ms": 10.818299953825772,
+   "p95_ms": 12.675600126385689
+  },
+  "hybrid": {
+   "recall@1": 0.35,
+   "recall@5": 0.59,
+   "recall@10": 0.68,
+   "recall@20": 0.78,
+   "branch_recall@10": 0.72,
+   "mrr@20": 0.4667348484848485,
+   "median_ms": 19.456650014035404,
+   "p95_ms": 32.849900191649795
+  },
+  "vector+rerank": {
+   "recall@1": 0.45,
+   "recall@5": 0.75,
+   "recall@10": 0.84,
+   "recall@20": 0.86,
+   "branch_recall@10": 0.86,
+   "mrr@20": 0.5837844932844933,
+   "median_ms": 270.13960003387183,
+   "p95_ms": 343.1373001076281
+  },
+  "hybrid+rerank": {
+   "recall@1": 0.47,
+   "recall@5": 0.75,
+   "recall@10": 0.84,
+   "recall@20": 0.89,
+   "branch_recall@10": 0.88,
+   "mrr@20": 0.6021746031746031,
+   "median_ms": 250.74064987711608,
+   "p95_ms": 321.9983000308275
+  }
+ },
+ "per_question": {
+  "q010": {
+   "question": "How high does the top rail of a guardrail need to be?",
+   "bm25": [
+    2
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q011": {
+   "question": "How much force must a guardrail take without failing?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q012": {
+   "question": "A window washing crew wants to rappel down a 350 foot building. Is there a height limit for rope descent?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q013": {
+   "question": "How wide can the gap in a mesh fan guard be when the fan hangs at 6 feet?",
+   "bm25": [
+    2
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    2
+   ],
+   "hybrid+rerank": [
+    2
+   ]
+  },
+  "q017": {
+   "question": "How often must a forklift driver be evaluated again?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    12
+   ],
+   "hybrid": [
+    null
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q018": {
+   "question": "An operator clipped a rack with the forklift. Does that mean more training?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    2
+   ],
+   "hybrid": [
+    11
+   ],
+   "vector+rerank": [
+    9
+   ],
+   "hybrid+rerank": [
+    12
+   ]
+  },
+  "q019": {
+   "question": "When does a forklift count as unattended?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    3
+   ],
+   "hybrid": [
+    3
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q020": {
+   "question": "Which way should the load face when driving a loaded lift truck up a steep ramp?",
+   "bm25": [
+    9
+   ],
+   "vector": [
+    null
+   ],
+   "hybrid": [
+    null
+   ],
+   "vector+rerank": [
+    null
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q021": {
+   "question": "Can we bolt extra counterweight or a homemade attachment on our fork truck?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    null
+   ],
+   "hybrid": [
+    null
+   ],
+   "vector+rerank": [
+    null
+   ],
+   "hybrid+rerank": [
+    null
+   ]
+  },
+  "q022": {
+   "question": "Mixing battery electrolyte: do you add water to acid or acid to water?",
+   "bm25": [
+    2
+   ],
+   "vector": [
+    2
+   ],
+   "hybrid": [
+    2
+   ],
+   "vector+rerank": [
+    2
+   ],
+   "hybrid+rerank": [
+    2
+   ]
+  },
+  "q023": {
+   "question": "How many people must wait outside when two firefighters go into a burning building on air packs?",
+   "bm25": [
+    6
+   ],
+   "vector": [
+    null
+   ],
+   "hybrid": [
+    12
+   ],
+   "vector+rerank": [
+    null
+   ],
+   "hybrid+rerank": [
+    9
+   ]
+  },
+  "q024": {
+   "question": "Do employees need a medical check before they wear a respirator?",
+   "bm25": [
+    4
+   ],
+   "vector": [
+    7
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q025": {
+   "question": "Can a worker with a full beard use a tight fitting respirator?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    null
+   ],
+   "hybrid": [
+    null
+   ],
+   "vector+rerank": [
+    null
+   ],
+   "hybrid+rerank": [
+    null
+   ]
+  },
+  "q026": {
+   "question": "How often is respirator fit testing needed?",
+   "bm25": [
+    17
+   ],
+   "vector": [
+    2
+   ],
+   "hybrid": [
+    5
+   ],
+   "vector+rerank": [
+    2
+   ],
+   "hybrid+rerank": [
+    2
+   ]
+  },
+  "q027": {
+   "question": "How often do emergency respirators have to be looked at?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    null
+   ],
+   "hybrid": [
+    6
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q028": {
+   "question": "How long do we keep fit test records?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q029": {
+   "question": "How much carbon monoxide is allowed in breathing air from our compressor?",
+   "bm25": [
+    5
+   ],
+   "vector": [
+    3
+   ],
+   "hybrid": [
+    3
+   ],
+   "vector+rerank": [
+    5
+   ],
+   "hybrid+rerank": [
+    6
+   ]
+  },
+  "q033": {
+   "question": "How soon after a noisy job starts must the first hearing test be done?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    5
+   ],
+   "hybrid": [
+    16
+   ],
+   "vector+rerank": [
+    4
+   ],
+   "hybrid+rerank": [
+    4
+   ]
+  },
+  "q034": {
+   "question": "How long should someone stay away from noise before their baseline hearing test?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q035": {
+   "question": "How big a change in hearing counts as a standard threshold shift?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q036": {
+   "question": "How quickly must a worker be told in writing about a hearing shift?",
+   "bm25": [
+    8
+   ],
+   "vector": [
+    5
+   ],
+   "hybrid": [
+    2
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q037": {
+   "question": "How long do we keep a cancelled confined space permit?",
+   "bm25": [
+    3
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q038": {
+   "question": "In what order do you test the air before going into a tank?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    9
+   ],
+   "hybrid": [
+    null
+   ],
+   "vector+rerank": [
+    13
+   ],
+   "hybrid+rerank": [
+    14
+   ]
+  },
+  "q039": {
+   "question": "Can the attendant at a permit space step inside to help for a minute?",
+   "bm25": [
+    3
+   ],
+   "vector": [
+    null
+   ],
+   "hybrid": [
+    12
+   ],
+   "vector+rerank": [
+    6
+   ],
+   "hybrid+rerank": [
+    6
+   ]
+  },
+  "q040": {
+   "question": "How often does the in-house rescue team have to practice for confined spaces?",
+   "bm25": [
+    5
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q049": {
+   "question": "How long does a fire watch stay after welding stops?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q050": {
+   "question": "Can we run an extension cord through a hole in the wall as permanent wiring?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    null
+   ],
+   "hybrid": [
+    6
+   ],
+   "vector+rerank": [
+    4
+   ],
+   "hybrid+rerank": [
+    4
+   ]
+  },
+  "q051": {
+   "question": "When should an extension cord be inspected?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q059": {
+   "question": "How many hours of training does a general laborer on a hazardous waste site need before starting?",
+   "bm25": [
+    2
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q062": {
+   "question": "When do slings have to be inspected?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q069": {
+   "question": "Can people eat lunch at a bench where solvents are used?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    16
+   ],
+   "hybrid": [
+    null
+   ],
+   "vector+rerank": [
+    8
+   ],
+   "hybrid+rerank": [
+    null
+   ]
+  },
+  "q073": {
+   "question": "What is the ceiling on cadmium in the air over a shift?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    9
+   ],
+   "hybrid": [
+    null
+   ],
+   "vector+rerank": [
+    6
+   ],
+   "hybrid+rerank": [
+    7
+   ]
+  },
+  "q077": {
+   "question": "What is the exposure limit for breathable silica dust?",
+   "bm25": [
+    11
+   ],
+   "vector": [
+    4
+   ],
+   "hybrid": [
+    5
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q079": {
+   "question": "A crawler crane has been idle for six weeks. What inspection does it need?",
+   "bm25": [
+    9
+   ],
+   "vector": [
+    2
+   ],
+   "hybrid": [
+    5
+   ],
+   "vector+rerank": [
+    3
+   ],
+   "hybrid+rerank": [
+    3
+   ]
+  },
+  "q081": {
+   "question": "How often does an aerial lift bucket truck need its controls tested?",
+   "bm25": [
+    15
+   ],
+   "vector": [
+    15
+   ],
+   "hybrid": [
+    10
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q084": {
+   "question": "How long do we keep a worker's cadmium air monitoring record?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    null
+   ],
+   "hybrid": [
+    null
+   ],
+   "vector+rerank": [
+    null
+   ],
+   "hybrid+rerank": [
+    null
+   ]
+  },
+  "q085": {
+   "question": "At what temperature must a nylon web sling be taken out of use?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q086": {
+   "question": "A chain sling got heated to 1100 degrees. Can we keep using it?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q093": {
+   "question": "How much refresher training do hazardous waste site workers need every year?",
+   "bm25": [
+    7
+   ],
+   "vector": [
+    4
+   ],
+   "hybrid": [
+    2
+   ],
+   "vector+rerank": [
+    5
+   ],
+   "hybrid+rerank": [
+    5
+   ]
+  },
+  "q094": {
+   "question": "What counts as a confined space?",
+   "bm25": [
+    2
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    1
+   ],
+   "vector+rerank": [
+    2
+   ],
+   "hybrid+rerank": [
+    2
+   ]
+  },
+  "q095": {
+   "question": "When is air considered oxygen deficient in a permit space?",
+   "bm25": [
+    3
+   ],
+   "vector": [
+    3
+   ],
+   "hybrid": [
+    3
+   ],
+   "vector+rerank": [
+    3
+   ],
+   "hybrid+rerank": [
+    3
+   ]
+  },
+  "q099": {
+   "question": "How efficient does a filter have to be to be called HEPA?",
+   "bm25": [
+    4
+   ],
+   "vector": [
+    3
+   ],
+   "hybrid": [
+    4
+   ],
+   "vector+rerank": [
+    4
+   ],
+   "hybrid+rerank": [
+    4
+   ]
+  },
+  "q103": {
+   "question": "What does IDLH mean?",
+   "bm25": [
+    10
+   ],
+   "vector": [
+    2
+   ],
+   "hybrid": [
+    3
+   ],
+   "vector+rerank": [
+    2
+   ],
+   "hybrid+rerank": [
+    2
+   ]
+  },
+  "q104": {
+   "question": "What is a manlift?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    1
+   ],
+   "hybrid": [
+    6
+   ],
+   "vector+rerank": [
+    1
+   ],
+   "hybrid+rerank": [
+    1
+   ]
+  },
+  "q109": {
+   "question": "How long can someone work in 100 decibels without hearing protection?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    null
+   ],
+   "hybrid": [
+    null
+   ],
+   "vector+rerank": [
+    null
+   ],
+   "hybrid+rerank": [
+    null
+   ]
+  },
+  "q110": {
+   "question": "How many toilets do we need for 60 people?",
+   "bm25": [
+    null
+   ],
+   "vector": [
+    4
+   ],
+   "hybrid": [
+    null
+   ],
+   "vector+rerank": [
+    2
+   ],
+   "hybrid+rerank": [
+    2
+   ]
+  },
+  "q112": {
+   "question": "What lens shade is needed for carbon arc welding?",
+   "bm25": [
+    1
+   ],
+   "vector": [
+    3
+   ],
+   "hybrid": [
+    2
+   ],
+   "vector+rerank": [
+    3
+   ],
+   "hybrid+rerank": [
+    3
+   ]
+  },
+  "q116": {
+   "question": "How soon is the first hearing test due, and how often after that?",
+   "bm25": [
+    null,
+    null
+   ],
+   "vector": [
+    5,
+    10
+   ],
+   "hybrid": [
+    15,
+    null
+   ],
+   "vector+rerank": [
+    4,
+    null
+   ],
+   "hybrid+rerank": [
+    4,
+    20
+   ]
+  },
+  "q121": {
+   "question": "What must a guardrail have between the top rail and the floor, and what load must that part hold?",
+   "bm25": [
+    18,
+    null
+   ],
+   "vector": [
+    4,
+    null
+   ],
+   "hybrid": [
+    6,
+    null
+   ],
+   "vector+rerank": [
+    7,
+    null
+   ],
+   "hybrid+rerank": [
+    6,
+    null
+   ]
+  },
+  "q122": {
+   "question": "At what noise level do we need a hearing program, and do we have to give out ear plugs for free?",
+   "bm25": [
+    2,
+    null
+   ],
+   "vector": [
+    2,
+    5
+   ],
+   "hybrid": [
+    1,
+    12
+   ],
+   "vector+rerank": [
+    1,
+    2
+   ],
+   "hybrid+rerank": [
+    1,
+    2
+   ]
+  }
+ },
+ "by_kind": {
+  "direct": {
+   "questions": 31,
+   "bm25": 0.6774193548387096,
+   "vector": 0.7096774193548387,
+   "hybrid": 0.6774193548387096,
+   "vector+rerank": 0.8387096774193549,
+   "hybrid+rerank": 0.8387096774193549
+  },
+  "near_miss": {
+   "questions": 8,
+   "bm25": 0.5,
+   "vector": 0.75,
+   "hybrid": 0.75,
+   "vector+rerank": 0.875,
+   "hybrid+rerank": 0.875
+  },
+  "definition": {
+   "questions": 5,
+   "bm25": 0.8,
+   "vector": 1.0,
+   "hybrid": 1.0,
+   "vector+rerank": 1.0,
+   "hybrid+rerank": 1.0
+  },
+  "table": {
+   "questions": 3,
+   "bm25": 0.3333333333333333,
+   "vector": 0.6666666666666666,
+   "hybrid": 0.3333333333333333,
+   "vector+rerank": 0.6666666666666666,
+   "hybrid+rerank": 0.6666666666666666
+  },
+  "multi": {
+   "questions": 3,
+   "bm25": 0.16666666666666666,
+   "vector": 0.8333333333333334,
+   "hybrid": 0.3333333333333333,
+   "vector+rerank": 0.6666666666666666,
+   "hybrid+rerank": 0.6666666666666666
+  }
+ },
+ "conditions": {
+  "date": "2026-12-30",
+  "commit": "f42ac42",
+  "uncommitted_changes": false,
+  "questions_sha256": "408be13ca66cc236",
+  "index": {
+   "source": "29cfr1910_2026-12-01.xml",
+   "source_sha256": "fac44d3d7fc630e324da02cd21efab5393e086830ebb348d83e531d921c6d0bb",
+   "edition": "2026-12-01",
+   "embedder": "BAAI/bge-small-en-v1.5",
+   "context": "none",
+   "nodes": "18791",
+   "passages": "17495"
+  },
+  "python": "3.13.14",
+  "reranker": "Xenova/ms-marco-MiniLM-L-6-v2"
+ }
+}

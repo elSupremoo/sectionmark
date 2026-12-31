@@ -1,0 +1,13 @@
+| measure | count |
+| --- | --- |
+| nodes | 18791 |
+| numbered_paragraphs | 16988 |
+| numbered_paragraphs_ecfr | 16958 |
+| same_id | 16898 |
+| only_ecfr_inline_lists | 60 |
+| only_here_reserved | 50 |
+| defined_terms_ecfr | 940 |
+| defined_terms_here | 970 |
+| defined_terms_same_wording | 913 |
+| references | 4399 |
+| references_without_a_target | 130 |
