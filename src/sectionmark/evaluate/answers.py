@@ -52,15 +52,18 @@ def _mean(rows: Iterable[dict], key: str) -> float | None:
     return statistics.fmean(values) if values else None
 
 
+REASONS = {  # words in the checker's message: name in the report. The first that fits counts.
+    "Second reading": "second reading objected",
+    "is not a paragraph": "paragraph does not exist",
+    "was not opened": "paragraph was not opened",
+    "is not in the text": "quote is not in the paragraph",
+    "too short": "quote too short",
+    "no citation": "no citation",
+}
+
+
 def _reason(problem: str) -> str:
-    for words, name in (("is not a paragraph", "paragraph does not exist"),
-                        ("was not opened", "paragraph was not opened"),
-                        ("is not in the text", "quote is not in the paragraph"),
-                        ("too short", "quote too short"),
-                        ("Second reading", "second reading objected"), ("no citation", "no citation")):
-        if words in problem:
-            return name
-    return "other"
+    return next((name for words, name in REASONS.items() if words in problem), "other")
 
 
 def summarise(rows: list[dict]) -> dict:
