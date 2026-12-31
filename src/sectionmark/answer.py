@@ -61,7 +61,7 @@ TOOLS = [
              "Read a paragraph in full, with the paragraphs above and below it.",
              _object(citation=_string("For example 1910.147(c)(4)(i) or 1910.1000 Table Z-1"),
                      find=_string("For a long table, the row to show, such as a substance name. "
-                                  "Otherwise empty"))),
+                                  "For a list of definitions, the term. Otherwise empty"))),
     ToolSpec("follow_reference", "Open what a paragraph refers to.",
              _object(citation=_string("The paragraph that contains the reference"),
                      reference=_string('Its words, for example "paragraph (c)(1) of this section"'

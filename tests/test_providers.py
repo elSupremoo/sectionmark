@@ -139,12 +139,13 @@ def test_ollama_round_trip():
     assert sent[0]["options"]["num_ctx"] == 8192
 
 
-def test_ollama_repeats_a_lost_call_within_the_schema():
+@pytest.mark.parametrize("first", ["", 'search\n{"query": "noise"}'])
+def test_ollama_repeats_a_reply_without_a_call_within_the_schema(first):
     sent = []
 
     def handle(request):
         sent.append(json.loads(request.content))
-        text = "" if len(sent) == 1 else '{"name": "search", "arguments": {"query": "noise"}}'
+        text = first if len(sent) == 1 else '{"name": "search", "arguments": {"query": "noise"}}'
         return httpx2.Response(200, json={"message": {"role": "assistant", "content": text},
                                           "prompt_eval_count": 5, "eval_count": 20})
 

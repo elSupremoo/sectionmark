@@ -23,9 +23,10 @@ CONTEXT = 8192  # tokens; the server would otherwise cut long conversations with
 class OllamaProvider(Provider):
     """A model on this machine, through Ollama's chat endpoint.
 
-    Ollama does not hold a model to a tool's schema. When the model writes a call with a
-    bracket too many, Ollama drops it and returns an empty message. The request is then made
-    once more with the output limited to JSON that fits one of the tools.
+    Every turn has to be a tool call, and Ollama does not hold a model to that. The model
+    sometimes writes the call as plain text, or with a bracket too many, and then Ollama drops
+    it and returns an empty message. A request that brought no call is made once more, with
+    the output limited to JSON that fits one of the tools.
     """
 
     def __init__(self, model: str = "qwen3:14b", url: str = "http://127.0.0.1:11434",
@@ -51,8 +52,7 @@ class OllamaProvider(Provider):
         end = time.monotonic() + timeout
         data = self._post(body, timeout)
         message, used = data["message"], [data]
-        lost = not message.get("content") and not message.get("tool_calls")
-        if lost and data.get("eval_count", 0) > 1:
+        if not message.get("tool_calls"):
             data = self._post(body | {"format": self._any_call(tools)}, end - time.monotonic())
             message = {"role": "assistant", "content": "",
                        "tool_calls": [{"function": self._parse(data["message"]["content"])}]}

@@ -71,7 +71,7 @@ class Toolbox:
         lines.append("Text:")
         lines.append("  " + (self._table(node, find) if node.kind == "table" else self._text(node)))
         below, budget = [], CHILD_BUDGET
-        for child in self._descendants(node):
+        for child in self._matching_first(self._descendants(node), find):
             entry = f"  {child.id}: {child.full_text}"
             if child.kind == "table":
                 entry = f"  {child.id}: a table. Open it to read it."
@@ -158,6 +158,14 @@ class Toolbox:
         below = "; ".join(c.id for c in self.store.children(nearest.id)[:12])
         raise ToolError(f"{node_id} does not exist. {nearest.id} does"
                         + (f", and it holds: {below}." if below else "."))
+
+    @staticmethod
+    def _matching_first(nodes: list[Node], find: str) -> list[Node]:
+        """A definitions paragraph can have a hundred below it. The ones asked for go on top."""
+        words = {w for w in search_words(find) if len(w) > 2}
+        scores = {n.id: sum(w in n.full_text.lower() for w in words) for n in nodes}
+        best = max(scores.values(), default=0)
+        return sorted(nodes, key=lambda n: not best or scores[n.id] < best)
 
     def _descendants(self, node: Node) -> list[Node]:
         out: list[Node] = []

@@ -48,7 +48,8 @@ def build_server(toolbox: Toolbox) -> MCPServer:
     @server.tool(annotations=reads_only)
     def open_paragraph(
         citation: Citation,
-        find: Annotated[str, Field(description="For a long table, the row to show")] = "",
+        find: Annotated[str, Field(
+            description="For a long table or a list of definitions, the row or term to show")] = "",
     ) -> str:
         """Read a paragraph in full, with the paragraphs above and below it."""
         return run(toolbox.open_paragraph, citation, find)

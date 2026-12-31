@@ -32,6 +32,14 @@ def test_a_large_paragraph_lists_what_it_leaves_out(toolbox):
     assert not set(result.shown) & set(result.opened)
 
 
+def test_a_long_list_puts_the_ones_asked_for_first(toolbox):
+    name = '1910.146(b) "Retrieval system"'
+    assert name not in toolbox.open_paragraph("1910.146(b)").opened
+    assert name in toolbox.open_paragraph("1910.146(b)", "retrieval system").opened[:3]
+    unknown = toolbox.open_paragraph("1910.146(b)", "zebra")
+    assert unknown.opened == toolbox.open_paragraph("1910.146(b)").opened
+
+
 def test_a_long_table_shows_the_rows_asked_for(toolbox):
     closed = toolbox.open_paragraph("1910.1000 Table Z-1")
     assert "Acetone" not in closed.text
