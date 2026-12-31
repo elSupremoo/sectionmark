@@ -34,6 +34,14 @@ def test_a_quote_from_another_paragraph(store):
     assert "is not in the text" in check(draft(quote=other), {CITE}, store)[0]
 
 
+def test_the_message_names_the_paragraph_that_has_the_words(store):
+    parent = "1910.147(c)(6)"
+    [problem] = check(draft(parent), {parent}, store)
+    assert "It is in 1910.147(c)(6)(i)." in problem
+    [problem] = check(draft(parent, quote=TEXT.replace("energy", "power")), {parent}, store)
+    assert "1910.147(c)(6)(i) begins like it" in problem
+
+
 def test_a_changed_word_is_caught(store):
     changed = TEXT.replace("shall", "should")
     assert "is not in the text" in check(draft(quote=changed), {CITE}, store)[0]

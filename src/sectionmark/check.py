@@ -16,9 +16,11 @@ from collections.abc import Container
 from dataclasses import dataclass, field
 
 from sectionmark import citation
+from sectionmark.nodes import Node
 from sectionmark.store import Store
 
 MIN_QUOTE_WORDS = 3
+FIRST_WORDS = 5  # enough to tell which paragraph a changed quote was meant to come from
 
 
 @dataclass
@@ -85,9 +87,19 @@ def check_quote(c: Quote, opened: Container[str] | None, store: Store) -> str | 
     if len(re.findall(r"\w+", c.quote)) < MIN_QUOTE_WORDS:
         return f"the quote from {node.id} is too short to check."
     if locate(c.quote, node.full_text) is None:
-        return (f'"{c.quote}" is not in the text of {node.id}. Copy one unbroken passage from '
-                "that paragraph.")
+        problem = f'"{c.quote}" is not in the text of {node.id}.'
+        if real := _near(c.quote, node, store):
+            return f"{problem} It is in {real}. Open that paragraph and cite it."
+        if similar := _near(" ".join(c.quote.split()[:FIRST_WORDS]), node, store):
+            return f"{problem} {similar} begins like it. Open that paragraph and copy from it."
+        return f"{problem} Copy one unbroken passage from that paragraph."
     return None
+
+
+def _near(words: str, node: Node, store: Store) -> str | None:
+    """The paragraph directly above or below this one that has the words."""
+    around = [*store.children(node.id), *reversed(store.ancestors(node))]
+    return next((n.id for n in around if locate(words, n.full_text)), None)
 
 
 def check(draft: Draft, opened: Container[str], store: Store) -> list[str]:
