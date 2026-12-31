@@ -19,7 +19,7 @@ class Settings:
     embedder: str = field(default_factory=lambda: _env("EMBEDDER", "BAAI/bge-small-en-v1.5"))
     reranker: str = field(
         default_factory=lambda: _env("RERANKER", "Xenova/ms-marco-MiniLM-L-6-v2"))
-    search_mode: str = field(default_factory=lambda: _env("SEARCH_MODE", "hybrid+rerank"))
+    search_mode: str = field(default_factory=lambda: _env("SEARCH_MODE", "vector+rerank"))
     provider: str = field(default_factory=lambda: _env("PROVIDER", "ollama"))
     ollama_url: str = field(default_factory=lambda: _env("OLLAMA_URL", "http://127.0.0.1:11434"))
     ollama_model: str = field(default_factory=lambda: _env("OLLAMA_MODEL", "qwen3:14b"))

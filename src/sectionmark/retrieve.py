@@ -35,7 +35,7 @@ def rrf(rankings: Sequence[Sequence[str]], k: int = 60) -> list[tuple[str, float
 
 class Retriever:
     def __init__(self, store: Store, embedder: Embedder | None, reranker: Reranker | None = None,
-                 mode: str = "hybrid+rerank", pool: int = 50, rerank_pool: int = 30):
+                 mode: str = "vector+rerank", pool: int = 50, rerank_pool: int = 30):
         if mode not in MODES:
             raise ValueError(f"search mode must be one of {', '.join(MODES)}")
         self.store, self.embedder, self.reranker = store, embedder, reranker

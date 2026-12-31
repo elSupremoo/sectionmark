@@ -10,3 +10,6 @@ data/*.db-*
 data/models/
 .env
 .env.*
+
+# an answer evaluation that has not finished
+*.partial.jsonl

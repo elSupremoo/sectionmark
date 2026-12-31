@@ -1,6 +1,6 @@
 import pytest
 
-from sectionmark.check import Draft, Quote, Statement, check, normalise, quote_in
+from sectionmark.check import Draft, Quote, Statement, check, locate, normalise
 
 CITE = "1910.147(c)(6)(i)"
 TEXT = "The employer shall conduct a periodic inspection of the energy control procedure"
@@ -67,5 +67,15 @@ def test_one_bad_citation_fails_the_answer_and_is_named(store):
 
 def test_typography_does_not_matter_but_words_do():
     assert normalise("“Danger:\u00a0Do  Not Use”") == '"danger: do not use"'
-    assert quote_in("shall not—ever", "It SHALL not-ever happen")
-    assert not quote_in("5 feet", "50 feet away".replace("50 feet", "50-feet"))
+    assert locate("shall not—ever", "It SHALL not-ever happen")
+    assert not locate("5 feet", "50-feet away")
+
+
+def test_a_quote_is_located_in_the_original_text():
+    text = "Note:  The “signal word”\nshall be 1½ inches high."
+    start, end = locate('"signal word" shall be', text)
+    assert text[start:end] == "signal word”\nshall be"
+    start, end = locate("be 11/2 inches", text)
+    assert text[start:end] == "be 1½ inches"
+    assert locate("", text) is None
+    assert locate("...", text) is None

@@ -42,16 +42,36 @@ class Draft:
     reason: str = ""  # when the text does not answer the question
 
 
+_SAME = str.maketrans("\u2018\u2019\u201c\u201d\u2013\u2014\u2044\u2212", "''\"\"--/-")
+
+
+def _normal_form(text: str) -> tuple[str, list[int]]:
+    """The text without differences in typography, spacing and letter case, and for each of
+    its characters the position it came from."""
+    out: list[str] = []
+    origin: list[int] = []
+    for position, char in enumerate(text):
+        for c in unicodedata.normalize("NFKC", char).translate(_SAME).casefold():
+            c = " " if c.isspace() else c
+            if c == " " and (not out or out[-1] == " "):
+                continue
+            out.append(c)
+            origin.append(position)
+    return "".join(out), origin
+
+
 def normalise(text: str) -> str:
-    """Typography, spacing and letter case do not make two quotes different."""
-    text = unicodedata.normalize("NFKC", text)
-    text = text.translate(str.maketrans("\u2018\u2019\u201c\u201d\u2013\u2014\u2044\u2212",
-                                        "''\"\"--/-"))
-    return re.sub(r"\s+", " ", text).strip().casefold()
+    return _normal_form(text)[0].strip()
 
 
-def quote_in(quote: str, text: str) -> bool:
-    return normalise(quote).strip(" .,;:\"'") in normalise(text)
+def locate(quote: str, text: str) -> tuple[int, int] | None:
+    """Where a quote stands in a text, as (start, end). None if it is not there word for word."""
+    wanted = normalise(quote).strip(" .,;:\"'")
+    plain, origin = _normal_form(text)
+    start = plain.find(wanted) if wanted else -1
+    if start < 0:
+        return None
+    return origin[start], origin[start + len(wanted) - 1] + 1
 
 
 def check_quote(c: Quote, opened: Container[str] | None, store: Store) -> str | None:
@@ -64,7 +84,7 @@ def check_quote(c: Quote, opened: Container[str] | None, store: Store) -> str | 
         return f"{node.id} was not opened. Open it before citing it."
     if len(re.findall(r"\w+", c.quote)) < MIN_QUOTE_WORDS:
         return f"the quote from {node.id} is too short to check."
-    if not quote_in(c.quote, node.full_text):
+    if locate(c.quote, node.full_text) is None:
         return (f'"{c.quote}" is not in the text of {node.id}. Copy one unbroken passage from '
                 "that paragraph.")
     return None
