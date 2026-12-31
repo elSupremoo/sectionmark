@@ -23,6 +23,8 @@ class Settings:
     provider: str = field(default_factory=lambda: _env("PROVIDER", "ollama"))
     ollama_url: str = field(default_factory=lambda: _env("OLLAMA_URL", "http://127.0.0.1:11434"))
     ollama_model: str = field(default_factory=lambda: _env("OLLAMA_MODEL", "qwen3:14b"))
+    ollama_context: int = field(  # tokens; more takes more graphics memory
+        default_factory=lambda: int(_env("OLLAMA_CONTEXT", "8192")))
     claude_model: str = field(default_factory=lambda: _env("CLAUDE_MODEL", "claude-opus-5-6"))
     max_steps: int = field(default_factory=lambda: int(_env("MAX_STEPS", "8")))
     time_limit: float = field(default_factory=lambda: float(_env("TIME_LIMIT", "180")))

@@ -74,6 +74,9 @@ class Provider(Protocol):
     def restart(self) -> None:
         """Free what a long run has piled up. Nothing to do for a model that runs elsewhere."""
 
+    def unload(self) -> None:
+        """Give back the memory of a model that runs on this machine. Must not raise."""
+
     def details(self) -> dict[str, Any]:
         """What to write down about the model with the results of an evaluation."""
         return {}

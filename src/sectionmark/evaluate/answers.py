@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 import statistics
+import time
 from collections import Counter
 from collections.abc import Callable, Iterable
 from pathlib import Path
@@ -144,11 +145,14 @@ class Journal:
 
 
 def evaluate(questions: list[Question], answerer: Answerer, journal: Journal | None = None,
-             progress: Callable[[dict], None] = lambda row: None, restart_every: int = 0) -> dict:
+             progress: Callable[[dict], None] = lambda row: None, restart_every: int = 0,
+             pause: float = 0) -> dict:
     rows, asked = [], 0
     for q in questions:
         row = journal.rows.get(q.id) if journal else None
         if row is None:
+            if asked:
+                time.sleep(pause)  # lets other programs have the graphics card
             if restart_every and asked % restart_every == 0:
                 answerer.provider.restart()  # not part of the time of any question
             asked += 1

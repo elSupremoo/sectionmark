@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import contextlib
 import json
 import time
 from typing import Any
@@ -18,8 +19,6 @@ from sectionmark.providers.base import (
     User,
 )
 
-CONTEXT = 8192  # tokens; the server would otherwise cut long conversations without a word
-
 
 class OllamaProvider(Provider):
     """A model on this machine, through Ollama's chat endpoint.
@@ -31,9 +30,10 @@ class OllamaProvider(Provider):
     """
 
     def __init__(self, model: str = "qwen3:14b", url: str = "http://127.0.0.1:11434",
-                 think: bool = False, transport: httpx2.BaseTransport | None = None):
+                 context: int = 8192, think: bool = False,
+                 transport: httpx2.BaseTransport | None = None):
         self.name = f"ollama/{model}"
-        self.model, self.think = model, think
+        self.model, self.context, self.think = model, context, think
         self.client = httpx2.Client(base_url=url, transport=transport)
 
     def reply(self, system, tools, history, timeout) -> Reply:
@@ -48,7 +48,7 @@ class OllamaProvider(Provider):
                 for t in tools],
             "stream": False,
             "think": self.think,
-            "options": {"num_ctx": CONTEXT, "num_predict": 1500, "temperature": 0, "seed": 1},
+            "options": {"num_ctx": self.context, "num_predict": 1500, "temperature": 0, "seed": 1},
         }
         end = time.monotonic() + timeout
         data = self._post(body, timeout)
@@ -71,8 +71,13 @@ class OllamaProvider(Provider):
         The process that runs the model keeps earlier prompts in main memory, up to 8 GB, for
         when they come back. In an evaluation they never do, and a small machine runs out.
         """
-        for request in ({"keep_alive": 0}, {"options": {"num_ctx": CONTEXT}}):
+        for request in ({"keep_alive": 0}, {"options": {"num_ctx": self.context}}):
             self._send("/api/generate", {"model": self.model, **request}, 120)
+
+    def unload(self) -> None:
+        """If a request is running, Ollama unloads the model as soon as it ends."""
+        with contextlib.suppress(ProviderError):
+            self._send("/api/generate", {"model": self.model, "keep_alive": 0}, 10)
 
     def details(self) -> dict[str, Any]:
         """Also shows a model that runs on the CPU because the GPU is gone or full."""
@@ -81,7 +86,8 @@ class OllamaProvider(Provider):
         loaded = self.client.get("/api/ps").json()["models"]
         name = self.model.removesuffix(":latest")
         [model] = [m for m in loaded if m["name"].removesuffix(":latest") == name]
-        return {"ollama": version, "digest": model["digest"][:12],
+        return {"ollama": version, "digest": model["digest"][:12], "context": self.context,
+                "gpu_memory_gb": round(model["size_vram"] / 1024**3, 1),
                 "share_on_gpu": round(model["size_vram"] / model["size"], 2)}
 
     def _post(self, body: dict[str, Any], timeout: float) -> dict[str, Any]:

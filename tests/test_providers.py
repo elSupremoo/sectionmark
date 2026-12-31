@@ -178,12 +178,25 @@ def test_ollama_restart_unloads_and_loads_the_model():
         ("/api/generate", {"model": "qwen3:14b", "options": {"num_ctx": 8192}})]
 
 
+def test_ollama_unload_never_raises():
+    sent = []
+
+    def handle(request):
+        sent.append(json.loads(request.content))
+        return httpx2.Response(500)
+
+    ollama(handle).unload()
+    ollama(refuse_connection).unload()
+    assert sent == [{"model": "qwen3:14b", "keep_alive": 0}]
+
+
 def test_ollama_tells_how_much_of_the_model_is_on_the_gpu():
     answers = {"/api/generate": {}, "/api/version": {"version": "0.40.21"}, "/api/ps": {"models": [
         {"name": "other:latest", "digest": "1" * 64, "size": 1, "size_vram": 1},
-        {"name": "qwen3:14b", "digest": "a" * 64, "size": 200, "size_vram": 50}]}}
+        {"name": "qwen3:14b", "digest": "a" * 64, "size": 8 * 2**30, "size_vram": 2 * 2**30}]}}
     provider = ollama(lambda r: httpx2.Response(200, json=answers[r.url.path]))
-    assert provider.details() == {"ollama": "0.40.21", "digest": "a" * 12, "share_on_gpu": 0.25}
+    assert provider.details() == {"ollama": "0.40.21", "digest": "a" * 12, "context": 8192,
+                                  "gpu_memory_gb": 2.0, "share_on_gpu": 0.25}
 
 
 def refuse_connection(request):

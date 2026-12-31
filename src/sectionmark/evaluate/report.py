@@ -67,6 +67,8 @@ def answers_markdown(report: dict) -> str:
         f"second reading {'on' if report['conditions']['second_reading'] else 'off'}. "
         f"Commit {report['conditions']['commit']}, {report['conditions']['date']}.",
         table(["measure", "value"], [[k, v] for k, v in plain.items()]),
+        "Least free memory while it ran: " + ", ".join(
+            f"{kind} {free:.1f} GB" for kind, free in report["least_free_gb"].items()) + ".",
         "Why the checker rejected drafts:",
         table(["problem", "times"], [[k, v] for k, v in reasons.items()]),
         "By kind of question:",

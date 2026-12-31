@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import argparse
 import dataclasses
+import os
 import sys
+import time
 from pathlib import Path
 
 from sectionmark.config import Settings
@@ -20,12 +22,13 @@ def main(argv: list[str] | None = None) -> int:
     changes = {name: value for name in ("store", "provider", "search_mode", "second_reading")
                if (value := getattr(args, name, None)) is not None}
     settings = dataclasses.replace(settings, **changes)
+    from sectionmark.evaluate.headroom import LowMemory
     from sectionmark.providers import ProviderError
     from sectionmark.service import NoIndex
 
     try:
         return args.run(args, settings) or 0
-    except (NoIndex, ProviderError, FileNotFoundError, ValueError) as e:
+    except (NoIndex, LowMemory, ProviderError, FileNotFoundError, ValueError) as e:
         print(e, file=sys.stderr)
         return 1
 
@@ -70,6 +73,12 @@ def _parser() -> argparse.ArgumentParser:
             sub.add_argument("--limit", type=int)
             sub.add_argument("--restart-every", type=int, default=5, metavar="N",
                              help="reload the local model after N questions to free memory")
+            sub.add_argument("--pause", type=float, default=1, metavar="SECONDS",
+                             help="rest between two questions")
+            sub.add_argument("--min-free-gpu", type=float, default=4, metavar="GB",
+                             help="stop when less graphics memory is free")
+            sub.add_argument("--min-free-ram", type=float, default=3, metavar="GB",
+                             help="stop when less main memory is free")
     for sub in parts.choices.values():
         sub.add_argument("--out", default="results")
     return parser
@@ -175,25 +184,42 @@ def _eval_retrieval(args, settings: Settings) -> None:
 
 def _eval_answers(args, settings: Settings) -> None:
     from sectionmark.evaluate.answers import Journal, evaluate
+    from sectionmark.evaluate.headroom import Headroom
     from sectionmark.evaluate.questions import load
     from sectionmark.evaluate.report import answers_markdown, conditions, write
 
     answerer = _answerer(settings)
     questions = load(QUESTIONS, args.split)[: args.limit]
+    name = args.name or f"answers_{args.split}"
+    headroom = Headroom(args.min_free_gpu, args.min_free_ram)
 
     def progress(row: dict) -> None:
         facts = {True: "facts ok", False: "FACTS MISSING", None: ""}[row.get("facts")]
         print(f"{row['id']} {row['kind']:11}{row['status']:12}{row['seconds']:6.1f}s "
               f"{len(row['rejections'])} rejected  {facts}  {row['question']}", flush=True)
 
-    setup = conditions(QUESTIONS, answerer.toolbox.store.meta(), model=answerer.provider.name,
-                       search_mode=settings.search_mode, max_steps=settings.max_steps,
-                       time_limit=settings.time_limit, second_reading=settings.second_reading,
-                       provider=answerer.provider.details())
-    name = args.name or f"answers_{args.split}"
-    journal = Journal(Path(args.out) / f"{name}.partial.jsonl", setup)
-    report = evaluate(questions, answerer, journal, progress, args.restart_every)
-    report = {"split": args.split, **report, "conditions": setup}
+    def stop(problem: str) -> None:
+        """Ends the process, which also cancels a request that hangs. The answers are on disk."""
+        print(f"Stopped at {time.strftime('%H:%M:%S')}. {problem} Run the same command again to "
+              "go on from there.", file=sys.stderr, flush=True)
+        answerer.provider.unload()
+        os._exit(1)
+
+    with headroom.watch(stop):
+        try:
+            setup = conditions(
+                QUESTIONS, answerer.toolbox.store.meta(), model=answerer.provider.name,
+                search_mode=settings.search_mode, max_steps=settings.max_steps,
+                time_limit=settings.time_limit, second_reading=settings.second_reading,
+                provider=answerer.provider.details())  # loads the model
+            headroom.check()
+            journal = Journal(Path(args.out) / f"{name}.partial.jsonl", setup)
+            report = evaluate(questions, answerer, journal, progress, args.restart_every,
+                              args.pause)
+        finally:
+            answerer.provider.unload()
+    report = {"split": args.split, **report, "least_free_gb": headroom.lowest,
+              "conditions": setup}
     markdown = answers_markdown(report)
     print(markdown)
     print(write(args.out, name, report, markdown))

@@ -46,6 +46,9 @@ class ScriptedProvider:
     def restart(self):
         pass
 
+    def unload(self):
+        self.unloaded = True
+
     def details(self):
         return {"digest": "0"}
 
