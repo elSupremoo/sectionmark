@@ -1,0 +1,3197 @@
+{
+ "split": "test",
+ "questions": 94,
+ "summary": {
+  "answerable": 75,
+  "outside": 19,
+  "answered": 0.9733333333333334,
+  "right": 0.8,
+  "facts": 0.8493150684931506,
+  "citation_precision": 0.7458904109589042,
+  "citation_recall": 0.815068493150685,
+  "branch_precision": 0.7789954337899544,
+  "branch_recall": 0.8287671232876712,
+  "wrongly_refused": 0.02666666666666667,
+  "correctly_refused": 0.5263157894736842,
+  "answered_but_outside": 0.3157894736842105,
+  "first_draft_rejected": 0.09574468085106383,
+  "ended_rejected": 0.0,
+  "failed": 0.031914893617021274,
+  "rejected_drafts": 11,
+  "rejection_reasons": {
+   "quote is not in the paragraph": 8,
+   "second reading objected": 2,
+   "paragraph was not opened": 1
+  },
+  "median_seconds": 3.785,
+  "p95_seconds": 9.95,
+  "median_tokens_in": 6059.0,
+  "repeated_requests": 33,
+  "median_tool_calls": 3.0
+ },
+ "by_kind": {
+  "direct": {
+   "answerable": 40,
+   "outside": 0,
+   "answered": 1.0,
+   "right": 0.875,
+   "facts": 0.9,
+   "citation_precision": 0.7729166666666667,
+   "citation_recall": 0.875,
+   "branch_precision": 0.7916666666666667,
+   "branch_recall": 0.875,
+   "wrongly_refused": 0.0,
+   "correctly_refused": null,
+   "answered_but_outside": null,
+   "first_draft_rejected": 0.05,
+   "ended_rejected": 0.0,
+   "failed": 0.0,
+   "rejected_drafts": 2,
+   "rejection_reasons": {
+    "quote is not in the paragraph": 2
+   },
+   "median_seconds": 3.785,
+   "p95_seconds": 10.53,
+   "median_tokens_in": 5380.5,
+   "repeated_requests": 13,
+   "median_tool_calls": 2.0
+  },
+  "near_miss": {
+   "answerable": 14,
+   "outside": 0,
+   "answered": 1.0,
+   "right": 0.7857142857142857,
+   "facts": 0.8571428571428571,
+   "citation_precision": 0.7023809523809524,
+   "citation_recall": 0.7857142857142857,
+   "branch_precision": 0.75,
+   "branch_recall": 0.7857142857142857,
+   "wrongly_refused": 0.0,
+   "correctly_refused": null,
+   "answered_but_outside": null,
+   "first_draft_rejected": 0.07142857142857142,
+   "ended_rejected": 0.0,
+   "failed": 0.0,
+   "rejected_drafts": 1,
+   "rejection_reasons": {
+    "quote is not in the paragraph": 1
+   },
+   "median_seconds": 3.8499999999999996,
+   "p95_seconds": 9.36,
+   "median_tokens_in": 4721.5,
+   "repeated_requests": 4,
+   "median_tool_calls": 2.0
+  },
+  "definition": {
+   "answerable": 6,
+   "outside": 0,
+   "answered": 1.0,
+   "right": 1.0,
+   "facts": 1.0,
+   "citation_precision": 0.9166666666666666,
+   "citation_recall": 1.0,
+   "branch_precision": 0.9166666666666666,
+   "branch_recall": 1.0,
+   "wrongly_refused": 0.0,
+   "correctly_refused": null,
+   "answered_but_outside": null,
+   "first_draft_rejected": 0.16666666666666666,
+   "ended_rejected": 0.0,
+   "failed": 0.0,
+   "rejected_drafts": 1,
+   "rejection_reasons": {
+    "paragraph was not opened": 1
+   },
+   "median_seconds": 4.7,
+   "p95_seconds": 8.23,
+   "median_tokens_in": 6629.0,
+   "repeated_requests": 0,
+   "median_tool_calls": 2.5
+  },
+  "table": {
+   "answerable": 7,
+   "outside": 0,
+   "answered": 0.7142857142857143,
+   "right": 0.2857142857142857,
+   "facts": 0.4,
+   "citation_precision": 0.4,
+   "citation_recall": 0.2,
+   "branch_precision": 0.4,
+   "branch_recall": 0.2,
+   "wrongly_refused": 0.2857142857142857,
+   "correctly_refused": null,
+   "answered_but_outside": null,
+   "first_draft_rejected": 0.14285714285714285,
+   "ended_rejected": 0.0,
+   "failed": 0.0,
+   "rejected_drafts": 1,
+   "rejection_reasons": {
+    "quote is not in the paragraph": 1
+   },
+   "median_seconds": 6.16,
+   "p95_seconds": 9.35,
+   "median_tokens_in": 8862,
+   "repeated_requests": 5,
+   "median_tool_calls": 3
+  },
+  "multi": {
+   "answerable": 5,
+   "outside": 0,
+   "answered": 1.0,
+   "right": 0.6,
+   "facts": 0.6,
+   "citation_precision": 0.64,
+   "citation_recall": 0.7,
+   "branch_precision": 0.8400000000000001,
+   "branch_recall": 0.9,
+   "wrongly_refused": 0.0,
+   "correctly_refused": null,
+   "answered_but_outside": null,
+   "first_draft_rejected": 0.2,
+   "ended_rejected": 0.0,
+   "failed": 0.0,
+   "rejected_drafts": 1,
+   "rejection_reasons": {
+    "quote is not in the paragraph": 1
+   },
+   "median_seconds": 4.68,
+   "p95_seconds": 17.4,
+   "median_tokens_in": 11596,
+   "repeated_requests": 1,
+   "median_tool_calls": 5
+  },
+  "citation": {
+   "answerable": 3,
+   "outside": 0,
+   "answered": 1.0,
+   "right": 1.0,
+   "facts": 1.0,
+   "citation_precision": 1.0,
+   "citation_recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "wrongly_refused": 0.0,
+   "correctly_refused": null,
+   "answered_but_outside": null,
+   "first_draft_rejected": 0.0,
+   "ended_rejected": 0.0,
+   "failed": 0.0,
+   "rejected_drafts": 0,
+   "rejection_reasons": {},
+   "median_seconds": 2.9,
+   "p95_seconds": 3.41,
+   "median_tokens_in": 3771,
+   "repeated_requests": 0,
+   "median_tool_calls": 2
+  },
+  "outside": {
+   "answerable": 0,
+   "outside": 19,
+   "answered": null,
+   "right": null,
+   "facts": null,
+   "citation_precision": null,
+   "citation_recall": null,
+   "branch_precision": null,
+   "branch_recall": null,
+   "wrongly_refused": null,
+   "correctly_refused": 0.5263157894736842,
+   "answered_but_outside": 0.3157894736842105,
+   "first_draft_rejected": 0.15789473684210525,
+   "ended_rejected": 0.0,
+   "failed": 0.15789473684210525,
+   "rejected_drafts": 5,
+   "rejection_reasons": {
+    "quote is not in the paragraph": 3,
+    "second reading objected": 2
+   },
+   "median_seconds": 3.67,
+   "p95_seconds": 11.93,
+   "median_tokens_in": 9036,
+   "repeated_requests": 10,
+   "median_tool_calls": 4
+  }
+ },
+ "rows": [
+  {
+   "id": "q001",
+   "kind": "direct",
+   "question": "How often do we have to inspect our lockout procedures?",
+   "status": "answered",
+   "expected": [
+    "1910.147(c)(6)(i)"
+   ],
+   "cited": [
+    "1910.147(c)(6)(i)"
+   ],
+   "statements": [
+    "The employer must inspect lockout procedures at least annually."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.147(c)(6)(i)"
+   ],
+   "seconds": 2.94,
+   "tokens_in": 3827,
+   "tokens_out": 188,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q002",
+   "kind": "direct",
+   "question": "Who is allowed to take a lock off a machine after the work is finished?",
+   "status": "answered",
+   "expected": [
+    "1910.147(e)(3)"
+   ],
+   "cited": [
+    "1910.333(b)(2)(v)(C)",
+    "1910.147(e)(3)"
+   ],
+   "statements": [
+    "The employee who applied the lock or tag is allowed to take it off after the work is finished.",
+    "The authorized employee who applied the lockout or tagout device is allowed to take it off after the work is finished."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.147(e)(3)",
+    "open_paragraph: 1910.333(b)(2)(v)(C)",
+    "open_paragraph: 1910.147(b)"
+   ],
+   "seconds": 20.65,
+   "tokens_in": 10080,
+   "tokens_out": 320,
+   "repeated": 0,
+   "precision": 0.5,
+   "recall": 1.0,
+   "branch_precision": 0.5,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q003",
+   "kind": "direct",
+   "question": "What do we have to write down to show that lockout training was done?",
+   "status": "answered",
+   "expected": [
+    "1910.147(c)(7)(iv)"
+   ],
+   "cited": [
+    "1910.147(c)(7)(iv)"
+   ],
+   "statements": [
+    "The employer must write down the names of each employee and the dates of their training to show that lockout training was done."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.147(c)(7)(iv)"
+   ],
+   "seconds": 2.8,
+   "tokens_in": 3625,
+   "tokens_out": 186,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q004",
+   "kind": "direct",
+   "question": "How many workers can one operations lock cover if a whole crew services a press? What does each of them have to do with their own lock?",
+   "status": "answered",
+   "expected": [
+    "1910.147(f)(3)(ii)(D)"
+   ],
+   "cited": [
+    "1910.147(f)(3)(ii)(A)",
+    "1910.147(f)(3)(ii)(C)"
+   ],
+   "statements": [
+    "One operations lock can cover a set number of employees working under its protection, as specified by the primary responsibility vested in an authorized employee.",
+    "Each employee must ensure continuity of protection by following the procedures established for group lockout or tagout, including coordination and ensuring that all locks are applied and maintained."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.147(f)(3)(ii)(A)",
+    "open_paragraph: 1910.147(f)(3)(ii)(C)",
+    "open_paragraph: 1910.147(f)(3)(i)",
+    "open_paragraph: 1910.217(c)(3)(iv)(c)",
+    "open_paragraph: 1910.217(c)(3)(vii)(a)",
+    "open_paragraph: 1910.217(c)(3)(viii)(a)",
+    "open_paragraph: 1910.217(c)(3)(vi)"
+   ],
+   "seconds": 9.95,
+   "tokens_in": 22052,
+   "tokens_out": 908,
+   "repeated": 1,
+   "precision": 0.5,
+   "recall": 0.0,
+   "branch_precision": 1.0,
+   "branch_recall": 0.0,
+   "facts": false,
+   "right": false
+  },
+  {
+   "id": "q005",
+   "kind": "direct",
+   "question": "How far apart should the rungs be on a ladder in our shop?",
+   "status": "answered",
+   "expected": [
+    "1910.23(b)(2)"
+   ],
+   "cited": [
+    "1910.23(b)(2)"
+   ],
+   "statements": [
+    "The rungs on a ladder in your shop should be spaced not less than 10 inches (25 cm) and not more than 14 inches (36 cm) apart, as measured between the centerlines of the rungs, cleats, and steps."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.23(b)(2)"
+   ],
+   "seconds": 5.09,
+   "tokens_in": 5500,
+   "tokens_out": 415,
+   "repeated": 1,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q006",
+   "kind": "direct",
+   "question": "How far does an extension ladder have to stick up past the edge of the roof we climb onto?",
+   "status": "answered",
+   "expected": [
+    "1910.23(c)(11)"
+   ],
+   "cited": [
+    "1910.23(d)(4)",
+    "1910.23(c)(11)"
+   ],
+   "statements": [
+    "For through or side-step ladders, the side rails must extend at least 42 inches (1.1 m) above the top of the access level or landing platform.",
+    "For portable ladders used to access an upper landing surface, the side rails must extend at least 3 feet (0.9 m) above the upper landing surface."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.23(d)(4)",
+    "open_paragraph: 1910.23(d)(5)",
+    "open_paragraph: 1910.23(d)(12)(i)",
+    "open_paragraph: 1910.23(c)(11)",
+    "open_paragraph: 1910.23(d)(7)"
+   ],
+   "seconds": 7.08,
+   "tokens_in": 14299,
+   "tokens_out": 644,
+   "repeated": 1,
+   "precision": 0.5,
+   "recall": 1.0,
+   "branch_precision": 0.5,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q007",
+   "kind": "direct",
+   "question": "Can someone stand on the very top step of a stepladder?",
+   "status": "answered",
+   "expected": [
+    "1910.23(c)(8)"
+   ],
+   "cited": [
+    "1910.23(c)(8)"
+   ],
+   "statements": [
+    "The top step of a stepladder cannot be used as a step."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.23(c)(8)"
+   ],
+   "seconds": 3.5,
+   "tokens_in": 4964,
+   "tokens_out": 256,
+   "repeated": 1,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q008",
+   "kind": "direct",
+   "question": "When do ladders have to be checked for damage?",
+   "status": "answered",
+   "expected": [
+    "1910.23(b)(9)"
+   ],
+   "cited": [
+    "1910.23(b)(9)"
+   ],
+   "statements": [
+    "Ladders must be checked for damage before initial use in each work shift and more frequently as necessary to identify any visible defects that could cause employee injury."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.23(b)(9)"
+   ],
+   "seconds": 2.26,
+   "tokens_in": 3562,
+   "tokens_out": 187,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q009",
+   "kind": "direct",
+   "question": "What should happen to a ladder with a cracked rail?",
+   "status": "answered",
+   "expected": [
+    "1910.23(b)(10)"
+   ],
+   "cited": [
+    "1910.23(b)(10)",
+    "1910.22(d)(3)"
+   ],
+   "statements": [
+    "A ladder with a cracked rail should be tagged as \"Dangerous: Do Not Use\" and removed from service until it is repaired or replaced by a qualified person."
+   ],
+   "reason": "",
+   "rejections": [
+    [
+     "Statement 1: \"The employer must ensure: ... When any correction or repair involves the structural integrity of the walking-working surface, a qualified person performs or supervises the correction or repair.\" is not in the text of 1910.22(d). Copy one unbroken passage from that paragraph."
+    ]
+   ],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.23(b)(10)",
+    "open_paragraph: 1910.145",
+    "open_paragraph: 1910.22(d)",
+    "open_paragraph: 1910.22(d)"
+   ],
+   "seconds": 7.0,
+   "tokens_in": 18148,
+   "tokens_out": 544,
+   "repeated": 0,
+   "precision": 0.5,
+   "recall": 1.0,
+   "branch_precision": 0.5,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q014",
+   "kind": "direct",
+   "question": "Can workers blow chips off a machine with shop air?",
+   "status": "answered",
+   "expected": [
+    "1910.242(b)"
+   ],
+   "cited": [
+    "1910.1043(g)(1)",
+    "1910.272(j)(3)"
+   ],
+   "statements": [
+    "Workers may not blow chips off a machine with shop air if it creates a hazard."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.1043(g)(1)",
+    "lookup_definition: 1910.1043(b) \"Blow off\"",
+    "open_paragraph: 1910.272(j)(3)",
+    "open_paragraph: 1910.265(c)(20)(ii)",
+    "open_paragraph: 1910.265(c)(20)(iii)"
+   ],
+   "seconds": 9.72,
+   "tokens_in": 14380,
+   "tokens_out": 909,
+   "repeated": 1,
+   "precision": 0.0,
+   "recall": 0.0,
+   "branch_precision": 0.0,
+   "branch_recall": 0.0,
+   "facts": false,
+   "right": false
+  },
+  {
+   "id": "q015",
+   "kind": "direct",
+   "question": "How close does the tool rest have to be to the wheel on a bench grinder?",
+   "status": "answered",
+   "expected": [
+    "1910.215(a)(4)"
+   ],
+   "cited": [
+    "1910.215(a)(4)"
+   ],
+   "statements": [
+    "The work rest must be kept adjusted closely to the wheel with a maximum opening of one-eighth inch."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.215(a)(4)"
+   ],
+   "seconds": 3.02,
+   "tokens_in": 3622,
+   "tokens_out": 193,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q016",
+   "kind": "direct",
+   "question": "What is a ring test and when is it done?",
+   "status": "answered",
+   "expected": [
+    "1910.215(d)(1)"
+   ],
+   "cited": [
+    "1910.215(d)(1)"
+   ],
+   "statements": [
+    "A ring test is a method used to check abrasive wheels for damage before mounting.",
+    "The ring test is done immediately before mounting an abrasive wheel to ensure it has not been damaged."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.215(d)(1)"
+   ],
+   "seconds": 3.22,
+   "tokens_in": 3735,
+   "tokens_out": 272,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q030",
+   "kind": "direct",
+   "question": "Who pays when a worker loses their safety glasses?",
+   "status": "answered",
+   "expected": [
+    "1910.132(h)(5)"
+   ],
+   "cited": [
+    "1910.132(h)(5)",
+    "1910.132(h)(2)"
+   ],
+   "statements": [
+    "The employer must pay for replacement safety glasses if the worker loses them, unless the worker intentionally damaged them.",
+    "The employer is not required to pay for non-specialty prescription safety eyewear if the worker loses them, provided that the employer permits such items to be worn off the job-site."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.132(h)(5)",
+    "open_paragraph: 1910.132(h)(2)",
+    "open_paragraph: 1910.132(h)(4)(iii)"
+   ],
+   "seconds": 4.48,
+   "tokens_in": 6994,
+   "tokens_out": 350,
+   "repeated": 0,
+   "precision": 0.5,
+   "recall": 1.0,
+   "branch_precision": 0.5,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q031",
+   "kind": "direct",
+   "question": "Does the company have to buy steel toe boots for everyone?",
+   "status": "answered",
+   "expected": [
+    "1910.132(h)(2)"
+   ],
+   "cited": [
+    "1910.132(h)(2)",
+    "1910.136(a)",
+    "1910.266(d)(1)(v)"
+   ],
+   "statements": [
+    "The company is not required to buy steel toe boots for everyone if the employer permits such items to be worn off the job-site.",
+    "The employer must ensure that each affected employee uses protective footwear in areas where there is a danger of foot injuries.",
+    "In logging operations, the employer must assure that each employee wears foot protection such as heavy-duty logging boots."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.132(h)(2)",
+    "open_paragraph: 1910.136(a)",
+    "open_paragraph: 1910.266(d)(1)(v)"
+   ],
+   "seconds": 5.07,
+   "tokens_in": 7473,
+   "tokens_out": 459,
+   "repeated": 0,
+   "precision": 0.3333333333333333,
+   "recall": 1.0,
+   "branch_precision": 0.3333333333333333,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q032",
+   "kind": "direct",
+   "question": "One of our welders wears prescription glasses. What eye protection works for that?",
+   "status": "answered",
+   "expected": [
+    "1910.133(a)(3)"
+   ],
+   "cited": [
+    "1910.133(a)(3)",
+    "1910.252(b)(2)(i)(B)"
+   ],
+   "statements": [
+    "The welder must wear eye protection that incorporates the prescription in its design or can be worn over the prescription lenses without disturbing their position.",
+    "Spectacles without side shields, with suitable filter lenses are permitted for use during gas welding operations on light work, for torch brazing or for inspection."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.133(a)(3)",
+    "open_paragraph: 1910.252(b)(2)(i)(B)",
+    "open_paragraph: 1910.134(g)(1)(ii)",
+    "open_paragraph: 1910.252(b)(2)(i)(C)",
+    "open_paragraph: 1910.335(a)(1)(v)"
+   ],
+   "seconds": 5.89,
+   "tokens_in": 12128,
+   "tokens_out": 469,
+   "repeated": 0,
+   "precision": 0.5,
+   "recall": 1.0,
+   "branch_precision": 0.5,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q041",
+   "kind": "direct",
+   "question": "How far can a worker have to walk to reach an extinguisher for a paper or wood fire?",
+   "status": "answered",
+   "expected": [
+    "1910.157(d)(2)"
+   ],
+   "cited": [
+    "1910.157(d)(2)"
+   ],
+   "statements": [
+    "The maximum travel distance for a worker to reach a fire extinguisher for a paper or wood fire is 75 feet (22.9 m)."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.157(d)(2)"
+   ],
+   "seconds": 2.59,
+   "tokens_in": 3563,
+   "tokens_out": 214,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q042",
+   "kind": "direct",
+   "question": "How often do fire extinguishers get a visual check?",
+   "status": "answered",
+   "expected": [
+    "1910.157(e)(2)"
+   ],
+   "cited": [
+    "1910.157(e)(2)",
+    "1910.157(e)(3)",
+    "1910.157(e)(4)"
+   ],
+   "statements": [
+    "Fire extinguishers must be visually inspected monthly.",
+    "Portable fire extinguishers must be subjected to an annual maintenance check.",
+    "Stored pressure dry chemical extinguishers that require a 12-year hydrostatic test must be emptied and subjected to applicable maintenance procedures every 6 years."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.157(e)(4)",
+    "open_paragraph: 1910.157(e)(3)",
+    "open_paragraph: 1910.157(e)(2)",
+    "open_paragraph: 1910.157(d)(3)"
+   ],
+   "seconds": 5.43,
+   "tokens_in": 9575,
+   "tokens_out": 432,
+   "repeated": 0,
+   "precision": 0.3333333333333333,
+   "recall": 1.0,
+   "branch_precision": 0.3333333333333333,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q043",
+   "kind": "direct",
+   "question": "How often do employees who may use extinguishers need to be taught about them?",
+   "status": "answered",
+   "expected": [
+    "1910.157(g)(2)"
+   ],
+   "cited": [
+    "1910.157(g)(4)",
+    "1910.157(g)(2)"
+   ],
+   "statements": [
+    "Employees who may use extinguishers need to be taught about them at least annually."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.157(g)(4)",
+    "open_paragraph: 1910.157(g)(3)",
+    "open_paragraph: 1910.157(g)(1)",
+    "open_paragraph: 1910.157(g)(2)"
+   ],
+   "seconds": 3.78,
+   "tokens_in": 8981,
+   "tokens_out": 325,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q044",
+   "kind": "direct",
+   "question": "We work with battery acid. Do we need an eyewash?",
+   "status": "answered",
+   "expected": [
+    "1910.151(c)"
+   ],
+   "cited": [
+    "1910.268(b)(2)(i)",
+    "1910.1048(i)(3)",
+    "1910.1052(i)(2)"
+   ],
+   "statements": [
+    "You need eyewash facilities if there is any possibility that an employee's eyes may be splashed with battery acid.",
+    "You need eyewash facilities if there is any possibility that an employee's eyes may be splashed with solutions containing 0.1 percent or greater formaldehyde.",
+    "You need eyewash facilities if it is reasonably foreseeable that an employee's eyes may contact solutions containing 0.1 percent or greater methylene chloride."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.268(b)(2)(i)",
+    "open_paragraph: 1910.1052(i)(2)",
+    "open_paragraph: 1910.1048(i)(3)"
+   ],
+   "seconds": 5.66,
+   "tokens_in": 7771,
+   "tokens_out": 461,
+   "repeated": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "branch_precision": 0.0,
+   "branch_recall": 0.0,
+   "facts": true,
+   "right": false
+  },
+  {
+   "id": "q045",
+   "kind": "direct",
+   "question": "There is no clinic near our plant. What does that mean for first aid?",
+   "status": "answered",
+   "expected": [
+    "1910.151(b)"
+   ],
+   "cited": [
+    "1910.151(b)",
+    "1910.252(c)(13)"
+   ],
+   "statements": [
+    "If there is no clinic near the plant, the employer must ensure that a trained person is available to render first aid, and that adequate first aid supplies are readily available.",
+    "First-aid equipment must be available at all times, and all injuries must be reported as soon as possible for medical attention."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.151(b)",
+    "open_paragraph: 1910.151(a)",
+    "open_paragraph: 1910.252(c)(13)"
+   ],
+   "seconds": 4.21,
+   "tokens_in": 6933,
+   "tokens_out": 373,
+   "repeated": 0,
+   "precision": 0.5,
+   "recall": 1.0,
+   "branch_precision": 0.5,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q046",
+   "kind": "direct",
+   "question": "How much flammable liquid can go in one storage cabinet?",
+   "status": "answered",
+   "expected": [
+    "1910.106(d)(3)(i)"
+   ],
+   "cited": [
+    "1910.106(d)(3)(i)"
+   ],
+   "statements": [
+    "The maximum amount of flammable liquid that can be stored in one storage cabinet is 60 gallons for Category 1, 2, or 3 flammable liquids, and 120 gallons for Category 4 flammable liquids."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.106(d)(3)(i)"
+   ],
+   "seconds": 3.33,
+   "tokens_in": 3649,
+   "tokens_out": 238,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q047",
+   "kind": "direct",
+   "question": "How far do oxygen cylinders have to be from acetylene cylinders in storage?",
+   "status": "answered",
+   "expected": [
+    "1910.253(b)(4)(iii)"
+   ],
+   "cited": [
+    "1910.253(b)(4)(iii)"
+   ],
+   "statements": [
+    "Oxygen cylinders must be at least 20 feet (6.1 m) away from acetylene cylinders or other fuel-gas cylinders in storage."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.253(b)(4)(iii)"
+   ],
+   "seconds": 3.05,
+   "tokens_in": 3902,
+   "tokens_out": 249,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q048",
+   "kind": "direct",
+   "question": "What is the highest pressure acetylene may be used at?",
+   "status": "answered",
+   "expected": [
+    "1910.253(a)(2)"
+   ],
+   "cited": [
+    "1910.253(a)(2)"
+   ],
+   "statements": [
+    "The highest pressure acetylene may be used at is 15 psig (103 kPa gauge pressure) or 30 psia (206 kPa absolute)."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.253(a)(2)"
+   ],
+   "seconds": 3.29,
+   "tokens_in": 3947,
+   "tokens_out": 225,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q052",
+   "kind": "direct",
+   "question": "How soon after starting must a nurse be offered the hepatitis B shot?",
+   "status": "answered",
+   "expected": [
+    "1910.1030(f)(2)(i)"
+   ],
+   "cited": [
+    "1910.1030(f)(2)(i)"
+   ],
+   "statements": [
+    "A nurse must be offered the hepatitis B shot within 10 working days of initial assignment."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.1030(f)(2)(i)",
+    "follow_reference: 1910.1030(g)(2)(vii)(I)"
+   ],
+   "seconds": 3.04,
+   "tokens_in": 5821,
+   "tokens_out": 247,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q053",
+   "kind": "direct",
+   "question": "May staff recap a used needle?",
+   "status": "answered",
+   "expected": [
+    "1910.1030(d)(2)(vii)(A)"
+   ],
+   "cited": [
+    "1910.1030(d)(2)(vii)(A)",
+    "1910.1030(d)(2)(vii)(B)"
+   ],
+   "statements": [
+    "Staff may recap a used needle only if the employer can demonstrate that no alternative is feasible or that such action is required by a specific medical or dental procedure.",
+    "If recapping is necessary, it must be done using a mechanical device or a one-handed technique."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.1030(d)(2)(vii)",
+    "open_paragraph: 1910.1030(d)(2)(vii)(A)",
+    "open_paragraph: 1910.1030(d)(2)(vii)(B)"
+   ],
+   "seconds": 4.82,
+   "tokens_in": 8535,
+   "tokens_out": 366,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q054",
+   "kind": "direct",
+   "question": "How often does the exposure control plan for blood hazards get reviewed?",
+   "status": "answered",
+   "expected": [
+    "1910.1030(c)(1)(iv)"
+   ],
+   "cited": [
+    "1910.1030(c)(1)(iv)"
+   ],
+   "statements": [
+    "The exposure control plan for blood hazards must be reviewed and updated at least annually."
+   ],
+   "reason": "",
+   "rejections": [
+    [
+     "Statement 1: \"The Exposure Control Plan shall be reviewed and updated at least annually and whenever necessary to reflect new or modified tasks and procedures which affect occupational exposure\" is not in the text of 1910.1030(c)(1). It is in 1910.1030(c)(1)(iv). Open that paragraph and cite it."
+    ]
+   ],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.1030(c)(1)(iv)",
+    "open_paragraph: 1910.1030(c)(1)(iv)"
+   ],
+   "seconds": 3.69,
+   "tokens_in": 7624,
+   "tokens_out": 315,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q055",
+   "kind": "direct",
+   "question": "How long must employee medical records be kept?",
+   "status": "answered",
+   "expected": [
+    "1910.1020(d)(1)(i)"
+   ],
+   "cited": [
+    "1910.1020(d)(1)(i)",
+    "1910.1020(d)(1)(i)(C)",
+    "1910.1017(m)(2)(iii)",
+    "1910.1048(o)(5)(ii)"
+   ],
+   "statements": [
+    "Employee medical records must be kept for at least the duration of employment plus thirty (30) years, unless a specific standard provides a different period.",
+    "For employees who have worked less than one year, medical records need not be retained beyond the term of employment if provided to the employee upon termination.",
+    "For vinyl chloride exposure, medical records must be maintained for the duration of employment plus 20 years, or 30 years, whichever is longer.",
+    "For formaldehyde exposure, medical records must be kept for the duration of employment plus 30 years."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.1020(d)(1)(i)",
+    "open_paragraph: 1910.1020(d)(1)(i)(C)",
+    "open_paragraph: 1910.1017(m)(2)(iii)",
+    "open_paragraph: 1910.1048(o)(5)(ii)"
+   ],
+   "seconds": 10.53,
+   "tokens_in": 13643,
+   "tokens_out": 936,
+   "repeated": 1,
+   "precision": 0.25,
+   "recall": 1.0,
+   "branch_precision": 0.5,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q056",
+   "kind": "direct",
+   "question": "An employee asks to see their exposure records. How many days do we have?",
+   "status": "answered",
+   "expected": [
+    "1910.1020(e)(1)(i)"
+   ],
+   "cited": [
+    "1910.1020(e)(1)(i)"
+   ],
+   "statements": [
+    "The employer must provide access to the employee's exposure records within 15 working days.",
+    "If the employer cannot provide access within 15 working days, they must inform the employee of the delay and the earliest date the record can be made available."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.1020(e)(1)(i)"
+   ],
+   "seconds": 5.66,
+   "tokens_in": 5376,
+   "tokens_out": 517,
+   "repeated": 1,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q057",
+   "kind": "direct",
+   "question": "How soon must a process safety incident investigation start?",
+   "status": "answered",
+   "expected": [
+    "1910.119(m)(2)"
+   ],
+   "cited": [
+    "1910.119(m)(2)"
+   ],
+   "statements": [
+    "A process safety incident investigation must start within 48 hours following the incident."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.119(m)(2)"
+   ],
+   "seconds": 3.79,
+   "tokens_in": 4702,
+   "tokens_out": 290,
+   "repeated": 1,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q058",
+   "kind": "direct",
+   "question": "How often does a process hazard analysis have to be redone?",
+   "status": "answered",
+   "expected": [
+    "1910.119(e)(6)"
+   ],
+   "cited": [
+    "1910.119(e)(6)"
+   ],
+   "statements": [
+    "A process hazard analysis must be redone at least every five (5) years after the initial analysis."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.119(e)(6)",
+    "open_paragraph: 1910.119(e)(4)"
+   ],
+   "seconds": 2.71,
+   "tokens_in": 5215,
+   "tokens_out": 225,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q060",
+   "kind": "direct",
+   "question": "How many turns should you open an acetylene cylinder valve?",
+   "status": "answered",
+   "expected": [
+    "1910.253(b)(5)(iii)(K)"
+   ],
+   "cited": [
+    "1910.253(b)(5)(iii)(K)"
+   ],
+   "statements": [
+    "The acetylene cylinder valve should not be opened more than one and one-half turns of the spindle."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.253(b)(5)(iii)(K)"
+   ],
+   "seconds": 4.38,
+   "tokens_in": 5385,
+   "tokens_out": 340,
+   "repeated": 1,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q061",
+   "kind": "direct",
+   "question": "Our bridge crane sat unused for eight months. What has to happen before we use it?",
+   "status": "answered",
+   "expected": [
+    "1910.179(j)(4)(ii)"
+   ],
+   "cited": [
+    "1910.179(j)(4)(ii)",
+    "1910.179(m)(2)"
+   ],
+   "statements": [
+    "Before using a bridge crane that has been idle for eight months, it must undergo a complete inspection as specified in 1910.179(j)(4)(ii).",
+    "Additionally, all ropes on the crane must be inspected as per 1910.179(m)(2)."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.179(j)(4)(i)",
+    "open_paragraph: 1910.179(j)(4)(ii)",
+    "open_paragraph: 1910.179(m)(2)"
+   ],
+   "seconds": 4.46,
+   "tokens_in": 7763,
+   "tokens_out": 389,
+   "repeated": 0,
+   "precision": 0.5,
+   "recall": 1.0,
+   "branch_precision": 0.5,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q063",
+   "kind": "direct",
+   "question": "How far from an open flame do you need to be when you refuel a chain saw in the woods?",
+   "status": "answered",
+   "expected": [
+    "1910.266(e)(2)(iv)"
+   ],
+   "cited": [
+    "1910.266(e)(2)(iv)"
+   ],
+   "statements": [
+    "When refueling a chain saw in the woods, you need to be at least 10 feet (3 m) away from any open flame or other source of ignition."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.266(e)(2)(iv)"
+   ],
+   "seconds": 2.94,
+   "tokens_in": 3497,
+   "tokens_out": 200,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q064",
+   "kind": "direct",
+   "question": "How big do the letters on an exit sign have to be?",
+   "status": "answered",
+   "expected": [
+    "1910.37(b)(7)"
+   ],
+   "cited": [
+    "1910.37(b)(7)"
+   ],
+   "statements": [
+    "The letters on an exit sign must be at least six inches (15.2 cm) high."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.37(b)(7)"
+   ],
+   "seconds": 3.68,
+   "tokens_in": 5295,
+   "tokens_out": 315,
+   "repeated": 1,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q065",
+   "kind": "direct",
+   "question": "Can we lock an exit door from the inside after hours?",
+   "status": "answered",
+   "expected": [
+    "1910.36(d)(1)"
+   ],
+   "cited": [
+    "1910.36(d)(3)"
+   ],
+   "statements": [
+    "An exit door can be locked from the inside only in mental, penal, or correctional facilities, and only if supervisory personnel are continuously on duty and the employer has a plan to remove occupants during an emergency."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.36(d)(3)"
+   ],
+   "seconds": 3.14,
+   "tokens_in": 3484,
+   "tokens_out": 220,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 0.0,
+   "branch_precision": 1.0,
+   "branch_recall": 0.0,
+   "facts": false,
+   "right": false
+  },
+  {
+   "id": "q066",
+   "kind": "direct",
+   "question": "How many exit routes does a building need?",
+   "status": "answered",
+   "expected": [
+    "1910.36(b)(1)"
+   ],
+   "cited": [
+    "1910.36(b)(1)",
+    "1910.36(b)(3)"
+   ],
+   "statements": [
+    "A building must have at least two exit routes unless a single exit route is permitted based on specific conditions."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.36(b)(1)",
+    "open_paragraph: 1910.36(b)(3)"
+   ],
+   "seconds": 3.47,
+   "tokens_in": 5681,
+   "tokens_out": 287,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q067",
+   "kind": "direct",
+   "question": "Our office has eight people. Does the emergency plan have to be on paper?",
+   "status": "answered",
+   "expected": [
+    "1910.38(b)"
+   ],
+   "cited": [
+    "1910.38(b)"
+   ],
+   "statements": [
+    "The emergency plan must be in writing and kept in the workplace, but an employer with 10 or fewer employees may communicate the plan orally to employees."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.38(b)"
+   ],
+   "seconds": 4.89,
+   "tokens_in": 4680,
+   "tokens_out": 397,
+   "repeated": 1,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q068",
+   "kind": "direct",
+   "question": "How far must a labor camp kitchen be from livestock?",
+   "status": "answered",
+   "expected": [
+    "1910.142(a)(2)"
+   ],
+   "cited": [
+    "1910.142(i)(2)"
+   ],
+   "statements": [
+    "A labor camp kitchen must be separate from the sleeping quarters of workers or their families."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.142(i)(2)"
+   ],
+   "seconds": 3.39,
+   "tokens_in": 5011,
+   "tokens_out": 298,
+   "repeated": 1,
+   "precision": 0.0,
+   "recall": 0.0,
+   "branch_precision": 0.0,
+   "branch_recall": 0.0,
+   "facts": false,
+   "right": false
+  },
+  {
+   "id": "q070",
+   "kind": "direct",
+   "question": "What color should emergency stop buttons be?",
+   "status": "answered",
+   "expected": [
+    "1910.144(a)(1)(iii)"
+   ],
+   "cited": [
+    "1910.144(a)(1)(iii)"
+   ],
+   "statements": [
+    "Emergency stop buttons should be red."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.144(a)(1)(iii)"
+   ],
+   "seconds": 2.79,
+   "tokens_in": 3542,
+   "tokens_out": 187,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q071",
+   "kind": "direct",
+   "question": "How far away must you be able to read the word Danger on a tag?",
+   "status": "answered",
+   "expected": [
+    "1910.145(f)(4)(ii)"
+   ],
+   "cited": [
+    "1910.145(f)(4)(ii)"
+   ],
+   "statements": [
+    "The word 'Danger' on a tag must be readable at a minimum distance of five feet (1.52 m) or such greater distance as warranted by the hazard."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.145(f)(4)(ii)"
+   ],
+   "seconds": 3.89,
+   "tokens_in": 5170,
+   "tokens_out": 346,
+   "repeated": 1,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q072",
+   "kind": "near_miss",
+   "question": "What airborne lead level are workers not allowed to go over?",
+   "status": "answered",
+   "expected": [
+    "1910.1025(c)(1)"
+   ],
+   "cited": [
+    "1910.1025(c)(1)"
+   ],
+   "statements": [
+    "Workers are not allowed to be exposed to airborne lead levels above 50 micrograms per cubic meter of air (50 µg/m³) averaged over an 8-hour period."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.1025(c)(1)"
+   ],
+   "seconds": 4.53,
+   "tokens_in": 5115,
+   "tokens_out": 357,
+   "repeated": 1,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q074",
+   "kind": "near_miss",
+   "question": "What is the 30 minute limit for asbestos fibers?",
+   "status": "answered",
+   "expected": [
+    "1910.1001(c)(2)"
+   ],
+   "cited": [
+    "1910.1001(d)(1)(i)"
+   ],
+   "statements": [
+    "The 30-minute limit for asbestos fibers is part of the exposure monitoring requirements."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.1001(d)(1)(i)"
+   ],
+   "seconds": 2.4,
+   "tokens_in": 3513,
+   "tokens_out": 192,
+   "repeated": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "branch_precision": 0.0,
+   "branch_recall": 0.0,
+   "facts": false,
+   "right": false
+  },
+  {
+   "id": "q075",
+   "kind": "near_miss",
+   "question": "What short-term limit applies to benzene?",
+   "status": "answered",
+   "expected": [
+    "1910.1028(c)(2)"
+   ],
+   "cited": [
+    "1910.1028(c)(2)"
+   ],
+   "statements": [
+    "The short-term exposure limit (STEL) for benzene is five (5) ppm averaged over any 15 minute period."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.1028(c)(2)"
+   ],
+   "seconds": 3.01,
+   "tokens_in": 3533,
+   "tokens_out": 207,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q076",
+   "kind": "near_miss",
+   "question": "What is the eight hour limit for formaldehyde?",
+   "status": "answered",
+   "expected": [
+    "1910.1048(c)(1)"
+   ],
+   "cited": [
+    "1910.1048(c)(1)"
+   ],
+   "statements": [
+    "The eight-hour time-weighted average (TWA) limit for formaldehyde is 0.75 parts per million (ppm)."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.1048(c)(1)"
+   ],
+   "seconds": 2.55,
+   "tokens_in": 3537,
+   "tokens_out": 207,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q078",
+   "kind": "near_miss",
+   "question": "At a power generation plant, how often is the energy control procedure inspected?",
+   "status": "answered",
+   "expected": [
+    "1910.269(d)(2)(v)"
+   ],
+   "cited": [
+    "1910.269(d)(2)(v)",
+    "1910.269(d)(2)(v)(A)",
+    "1910.269(d)(2)(v)(B)"
+   ],
+   "statements": [
+    "The energy control procedure must be inspected at least annually.",
+    "The periodic inspection must be performed by an authorized employee who is not using the energy control procedure being inspected.",
+    "The periodic inspection must be designed to identify and correct any deviations or inadequacies."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.269(d)(2)(v)"
+   ],
+   "seconds": 4.27,
+   "tokens_in": 4328,
+   "tokens_out": 317,
+   "repeated": 0,
+   "precision": 0.3333333333333333,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q080",
+   "kind": "near_miss",
+   "question": "How far can a worker be from an extinguisher where gasoline is handled?",
+   "status": "answered",
+   "expected": [
+    "1910.157(d)(4)"
+   ],
+   "cited": [
+    "1910.157(d)(2)",
+    "1910.106(d)(7)(i)(b)"
+   ],
+   "statements": [
+    "For gasoline handling, the worker must be within 75 feet of an extinguisher.",
+    "For flammable liquid storage areas, the extinguisher must be within 10 to 25 feet."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.157(d)(2)",
+    "open_paragraph: 1910.106(d)(7)(i)(b)",
+    "open_paragraph: 1910.106(d)(7)(i)(a)",
+    "open_paragraph: 1910.106(g)(9)",
+    "open_paragraph: 1910.157(d)(6)"
+   ],
+   "seconds": 5.39,
+   "tokens_in": 12386,
+   "tokens_out": 461,
+   "repeated": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "branch_precision": 0.0,
+   "branch_recall": 0.0,
+   "facts": false,
+   "right": false
+  },
+  {
+   "id": "q082",
+   "kind": "near_miss",
+   "question": "How often are powered window cleaning platforms given a maintenance inspection?",
+   "status": "answered",
+   "expected": [
+    "1910.66(g)(3)(i)"
+   ],
+   "cited": [
+    "1910.66(g)(3)(i)"
+   ],
+   "statements": [
+    "Powered window cleaning platforms must be given a maintenance inspection every 30 days, or prior to each work cycle if the work cycle is less than 30 days."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.66(g)(3)(i)",
+    "open_paragraph: 1910.66(g)(3)(ii)"
+   ],
+   "seconds": 3.43,
+   "tokens_in": 5370,
+   "tokens_out": 246,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q083",
+   "kind": "near_miss",
+   "question": "How long must blood lead monitoring medical records be kept?",
+   "status": "answered",
+   "expected": [
+    "1910.1025(n)(2)(iv)"
+   ],
+   "cited": [
+    "1910.1025(n)(2)(iv)"
+   ],
+   "statements": [
+    "Blood lead monitoring medical records must be kept for at least 40 years, or for the duration of employment plus 20 years, whichever is longer."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.1025(n)(2)(iv)"
+   ],
+   "seconds": 2.45,
+   "tokens_in": 3486,
+   "tokens_out": 203,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q087",
+   "kind": "near_miss",
+   "question": "How far apart can the steps of a manhole be?",
+   "status": "answered",
+   "expected": [
+    "1910.24(b)(2)(iv)"
+   ],
+   "cited": [
+    "1910.24(b)(2)(iv)"
+   ],
+   "statements": [
+    "The steps of a manhole must be uniformly spaced at a vertical distance not more than 16 inches (41 cm) apart, measured center to center between steps.",
+    "The spacing from the entry and exit surface to the first manhole step may differ from the spacing between the other steps."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.24(b)(2)(iv)",
+    "open_paragraph: 1910.24(a)(3)",
+    "open_paragraph: 1910.23(b)(3)",
+    "open_paragraph: 1910.24(b)(2)(iv)"
+   ],
+   "seconds": 4.65,
+   "tokens_in": 9502,
+   "tokens_out": 366,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q088",
+   "kind": "near_miss",
+   "question": "What is the smallest clear width of a rung on a portable ladder?",
+   "status": "answered",
+   "expected": [
+    "1910.23(b)(4)"
+   ],
+   "cited": [
+    "1910.23(b)(4)"
+   ],
+   "statements": [
+    "The smallest clear width of a rung on a portable ladder is 11.5 inches (29 cm)."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.23(b)(4)"
+   ],
+   "seconds": 2.64,
+   "tokens_in": 3669,
+   "tokens_out": 217,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q089",
+   "kind": "near_miss",
+   "question": "In a repair garage pit 8 feet deep, do we need guardrails?",
+   "status": "answered",
+   "expected": [
+    "1910.28(b)(8)"
+   ],
+   "cited": [
+    "1910.28(b)(8)",
+    "1910.219(o)(5)(ii)"
+   ],
+   "statements": [
+    "Guardrails are not required for a repair garage pit that is 8 feet deep, as it is less than 10 feet deep.",
+    "However, if guardrails are used around the pit, they must meet the specifications in 1910.219(o)(5)(ii)."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.28(b)(8)",
+    "open_paragraph: 1910.29(b)(11)",
+    "open_paragraph: 1910.219(o)(5)(ii)"
+   ],
+   "seconds": 9.36,
+   "tokens_in": 11408,
+   "tokens_out": 816,
+   "repeated": 1,
+   "precision": 0.5,
+   "recall": 1.0,
+   "branch_precision": 0.5,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q090",
+   "kind": "near_miss",
+   "question": "From what height is fall protection needed on an open-sided work floor?",
+   "status": "answered",
+   "expected": [
+    "1910.28(b)(1)(i)"
+   ],
+   "cited": [
+    "1910.28(b)(7)"
+   ],
+   "statements": [
+    "Fall protection is needed from an open-sided work floor if the inside bottom edge of the opening is less than 39 inches (99 cm) above the walking-working surface and the outside bottom edge is 4 feet (1.2 m) or more above a lower level."
+   ],
+   "reason": "",
+   "rejections": [
+    [
+     "Statement 1: \"The employer must ensure that each employee on a walking-working surface near an opening... where the inside bottom edge of the opening is less than 39 inches (99 cm) above that walking-working surface and the outside bottom edge of the opening is 4 feet (1.2 m) or more above a lower level is protected from falling by the use of:\" is not in the text of 1910.28(b)(7). Copy one unbroken passage from that paragraph."
+    ]
+   ],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.28(b)(7)",
+    "open_paragraph: 1910.28(b)(7)"
+   ],
+   "seconds": 7.87,
+   "tokens_in": 9232,
+   "tokens_out": 741,
+   "repeated": 1,
+   "precision": 0.0,
+   "recall": 0.0,
+   "branch_precision": 0.0,
+   "branch_recall": 0.0,
+   "facts": true,
+   "right": false
+  },
+  {
+   "id": "q091",
+   "kind": "near_miss",
+   "question": "How soon must a worker with blood lead over 40 be told?",
+   "status": "answered",
+   "expected": [
+    "1910.1025(j)(2)(iv)"
+   ],
+   "cited": [
+    "1910.1025(j)(2)(iv)"
+   ],
+   "statements": [
+    "A worker with a blood lead level over 40 µg/100 g must be told within five working days after the receipt of biological monitoring results."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.1025(j)(2)(iv)"
+   ],
+   "seconds": 4.75,
+   "tokens_in": 5337,
+   "tokens_out": 370,
+   "repeated": 1,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q092",
+   "kind": "near_miss",
+   "question": "How often do people trained to operate a chemical process need a refresher?",
+   "status": "answered",
+   "expected": [
+    "1910.119(g)(2)"
+   ],
+   "cited": [
+    "1910.119(g)(2)"
+   ],
+   "statements": [
+    "People trained to operate a chemical process need refresher training at least every three years, as specified in 1910.119(g)(2)."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.119(g)(2)"
+   ],
+   "seconds": 2.58,
+   "tokens_in": 3652,
+   "tokens_out": 212,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q096",
+   "kind": "definition",
+   "question": "What is the difference between an affected and an authorized employee under lockout?",
+   "status": "answered",
+   "expected": [
+    "1910.147(b) \"Affected employee\"",
+    "1910.147(b) \"Authorized employee\""
+   ],
+   "cited": [
+    "1910.147(b) \"Authorized employee\"",
+    "1910.147(b) \"Affected employee\""
+   ],
+   "statements": [
+    "An authorized employee is someone who locks out or tags out machines or equipment to perform servicing or maintenance, while an affected employee is someone whose job requires them to operate or use a machine or equipment during servicing or maintenance under lockout or tagout."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.147(b)",
+    "open_paragraph: 1910.147(b)"
+   ],
+   "seconds": 6.5,
+   "tokens_in": 8123,
+   "tokens_out": 334,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q097",
+   "kind": "definition",
+   "question": "How large does a gap in the floor have to be before it is called a hole?",
+   "status": "answered",
+   "expected": [
+    "1910.21(b) \"Hole\""
+   ],
+   "cited": [
+    "1910.21(b) \"Hole\""
+   ],
+   "statements": [
+    "A gap in the floor is called a hole if it is at least 2 inches (5 cm) in its least dimension."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.21(b)"
+   ],
+   "seconds": 3.04,
+   "tokens_in": 4934,
+   "tokens_out": 204,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q098",
+   "kind": "definition",
+   "question": "What roof slope counts as low-slope?",
+   "status": "answered",
+   "expected": [
+    "1910.21(b) \"Low-slope roof\""
+   ],
+   "cited": [
+    "1910.21(b) \"Low-slope roof\""
+   ],
+   "statements": [
+    "A roof slope of 4 in 12 (vertical to horizontal) or less is considered a low-slope roof."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.21(b)"
+   ],
+   "seconds": 3.17,
+   "tokens_in": 5135,
+   "tokens_out": 179,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q100",
+   "kind": "definition",
+   "question": "What does immediate use mean for a chemical poured into an unlabeled bottle?",
+   "status": "answered",
+   "expected": [
+    "1910.1200(c) \"Immediate use\""
+   ],
+   "cited": [
+    "1910.1200(c) \"Immediate use\""
+   ],
+   "statements": [
+    "Immediate use means that the hazardous chemical will be under the control of and used only by the person who transfers it from a labeled container and only within the work shift in which it is transferred."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.1200(c)"
+   ],
+   "seconds": 2.96,
+   "tokens_in": 4941,
+   "tokens_out": 212,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q101",
+   "kind": "definition",
+   "question": "Which signal words can appear on a chemical label, and which is worse?",
+   "status": "answered",
+   "expected": [
+    "1910.1200(c) \"Signal word\""
+   ],
+   "cited": [
+    "1910.1200(c) \"Signal word\""
+   ],
+   "statements": [
+    "The signal words that can appear on a chemical label are 'danger' and 'warning' as defined in 1910.1200(c).",
+    "'Danger' is the worse signal word as it indicates a more severe hazard than 'warning' according to 1910.1200(c)."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.1200(c)",
+    "open_paragraph: 1910.1200(f)(1)(ii)",
+    "open_paragraph: 1910.1200(f)(12)(ii)(C)",
+    "open_paragraph: 1910.145(f)(4)(i)(A)"
+   ],
+   "seconds": 6.23,
+   "tokens_in": 15277,
+   "tokens_out": 473,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q102",
+   "kind": "definition",
+   "question": "What is regulated waste in a medical lab?",
+   "status": "answered",
+   "expected": [
+    "1910.1030(b) \"Regulated Waste\""
+   ],
+   "cited": [
+    "1910.1030(b) \"Regulated Waste\"",
+    "1910.1030(e)(2)(i)"
+   ],
+   "statements": [
+    "Regulated waste in a medical lab is defined as liquid or semi-liquid blood or other potentially infectious materials, contaminated items that would release blood or other potentially infectious materials in a liquid or semi-liquid state if compressed, items that are caked with dried blood or other potentially infectious materials and are capable of releasing these materials during handling, contaminated sharps, and pathological and microbiological wastes containing blood or other potentially infectious materials.",
+    "Regulated waste must be incinerated or decontaminated by a method such as autoclaving known to effectively destroy bloodborne pathogens."
+   ],
+   "reason": "",
+   "rejections": [
+    [
+     "Statement 2: 1910.1030(e)(2)(i) was not opened. Open it before citing it."
+    ]
+   ],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.1030(b)",
+    "open_paragraph: 1910.1030(e)(2)(i)"
+   ],
+   "seconds": 8.23,
+   "tokens_in": 11981,
+   "tokens_out": 716,
+   "repeated": 0,
+   "precision": 0.5,
+   "recall": 1.0,
+   "branch_precision": 0.5,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q105",
+   "kind": "table",
+   "question": "What is the permissible exposure limit for toluene?",
+   "status": "not_covered",
+   "expected": [
+    "1910.1000 Table Z-2"
+   ],
+   "cited": [],
+   "statements": [],
+   "reason": "The search results and open paragraphs do not provide information about the permissible exposure limit for toluene. The results are specific to 1,3-Butadiene and Benzene.",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.1051(c)(2)",
+    "open_paragraph: 1910.1051(c)(1)",
+    "lookup_definition: 1910.1051(b) \"Permissible Exposure Limits, PELs\""
+   ],
+   "seconds": 3.67,
+   "tokens_in": 8862,
+   "tokens_out": 270,
+   "repeated": 1
+  },
+  {
+   "id": "q106",
+   "kind": "table",
+   "question": "What is the PEL for acetone?",
+   "status": "not_covered",
+   "expected": [
+    "1910.1000 Table Z-1"
+   ],
+   "cited": [],
+   "statements": [],
+   "reason": "The PEL for acetone is not covered under 29 CFR Part 1910. The search results provided do not include information about acetone's permissible exposure limit.",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.1051(b)"
+   ],
+   "seconds": 2.54,
+   "tokens_in": 6297,
+   "tokens_out": 189,
+   "repeated": 1
+  },
+  {
+   "id": "q107",
+   "kind": "table",
+   "question": "How many ppm of ammonia is allowed over eight hours?",
+   "status": "answered",
+   "expected": [
+    "1910.1000 Table Z-1"
+   ],
+   "cited": [
+    "1910.1000 Table Z-2"
+   ],
+   "statements": [
+    "The permissible exposure limit (PEL) for ammonia over an eight-hour period is not listed in Table Z-2."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.1000 Table Z-2"
+   ],
+   "seconds": 6.16,
+   "tokens_in": 8117,
+   "tokens_out": 475,
+   "repeated": 1,
+   "precision": 0.0,
+   "recall": 0.0,
+   "branch_precision": 0.0,
+   "branch_recall": 0.0,
+   "facts": false,
+   "right": false
+  },
+  {
+   "id": "q108",
+   "kind": "table",
+   "question": "What is the ceiling limit for hydrogen sulfide?",
+   "status": "answered",
+   "expected": [
+    "1910.1000 Table Z-2"
+   ],
+   "cited": [
+    "1910.1000 Table Z-2"
+   ],
+   "statements": [
+    "The acceptable ceiling concentration for hydrogen sulfide is 20 ppm.",
+    "The acceptable maximum peak concentration for hydrogen sulfide is 50 ppm, and it can occur once per 8-hour shift, provided no other measurable exposure occurs."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.1000 Table Z-1",
+    "open_paragraph: 1910.1000 Table Z-2"
+   ],
+   "seconds": 6.26,
+   "tokens_in": 11207,
+   "tokens_out": 518,
+   "repeated": 1,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q111",
+   "kind": "table",
+   "question": "How often does a carbon dioxide extinguisher get a hydrostatic test?",
+   "status": "answered",
+   "expected": [
+    "1910.157 Table L-1"
+   ],
+   "cited": [
+    "1910.157(f)(10)"
+   ],
+   "statements": [
+    "Carbon dioxide extinguishers must be hydrostatically tested every 5 years."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.157(f)(10)"
+   ],
+   "seconds": 2.83,
+   "tokens_in": 3517,
+   "tokens_out": 192,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 0.0,
+   "branch_precision": 1.0,
+   "branch_recall": 0.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q113",
+   "kind": "table",
+   "question": "How close may a qualified electrician get to a 12 kV line?",
+   "status": "answered",
+   "expected": [
+    "1910.333 Table S-5"
+   ],
+   "cited": [
+    "1910.269 Table R-6"
+   ],
+   "statements": [
+    "A qualified electrician may get as close as 0.65 meters (2.14 feet) to a 12 kV line, provided the worksite is at an elevation of 900 meters (3,000 feet) or less. If the elevation is higher, the minimum approach distance must be adjusted using the altitude correction factor from Table R-5.",
+    "If the worksite is at an elevation greater than 900 meters (3,000 feet), the minimum approach distance must be multiplied by the correction factor from Table R-5 corresponding to the altitude."
+   ],
+   "reason": "",
+   "rejections": [
+    [
+     "Statement 1: \"5.1 to 15.0 | 0.65 | 2.14 | 0.68 | 2.92\" is not in the text of 1910.269 Table R-6. Copy one unbroken passage from that paragraph."
+    ]
+   ],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.269 Table R-6",
+    "open_paragraph: 1910.269 Table R-5",
+    "open_paragraph: 1910.269 Table R-6"
+   ],
+   "seconds": 9.35,
+   "tokens_in": 13066,
+   "tokens_out": 834,
+   "repeated": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "branch_precision": 0.0,
+   "branch_recall": 0.0,
+   "facts": false,
+   "right": false
+  },
+  {
+   "id": "q114",
+   "kind": "table",
+   "question": "How much clear space must there be in front of a 480 volt panel facing a grounded wall?",
+   "status": "answered",
+   "expected": [
+    "1910.303 Table S-1"
+   ],
+   "cited": [
+    "1910.303(h)(5)(i)",
+    "1910.303 Table S-2"
+   ],
+   "statements": [
+    "The minimum clear space in front of a 480 volt panel facing a grounded wall is 3.0 feet (Condition A) or 4.0 feet (Condition B), depending on the specific conditions."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.303(g)(1)(i)(B)",
+    "open_paragraph: 1910.303(h)(5)(i)",
+    "open_paragraph: 1910.303 Table S-2"
+   ],
+   "seconds": 8.88,
+   "tokens_in": 11760,
+   "tokens_out": 733,
+   "repeated": 1,
+   "precision": 0.0,
+   "recall": 0.0,
+   "branch_precision": 0.0,
+   "branch_recall": 0.0,
+   "facts": false,
+   "right": false
+  },
+  {
+   "id": "q115",
+   "kind": "multi",
+   "question": "How often are overhead crane hooks inspected, and how close together are the periodic inspections?",
+   "status": "answered",
+   "expected": [
+    "1910.179(j)(2)(iii)",
+    "1910.179(j)(1)(ii)(b)"
+   ],
+   "cited": [
+    "1910.179(j)(2)(iii)",
+    "1910.179(j)(1)(ii)(b)"
+   ],
+   "statements": [
+    "Overhead crane hooks are inspected daily for visual inspection and monthly with a certification record.",
+    "Periodic inspections for overhead cranes are conducted at intervals of 1 to 12 months."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.179(j)(1)(ii)(b)",
+    "open_paragraph: 1910.179(j)(2)(iii)",
+    "follow_reference: 1910.179(l)(3)(iii)(a)",
+    "open_paragraph: 1910.179(j)(3)"
+   ],
+   "seconds": 4.68,
+   "tokens_in": 10807,
+   "tokens_out": 387,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q117",
+   "kind": "multi",
+   "question": "How long do we keep medical records and how long do we keep exposure records?",
+   "status": "answered",
+   "expected": [
+    "1910.1020(d)(1)(i)",
+    "1910.1020(d)(1)(ii)"
+   ],
+   "cited": [
+    "1910.1020(d)(1)(i)(C)",
+    "1910.1020(d)(1)(ii)(A)"
+   ],
+   "statements": [
+    "Medical records must be kept for at least the duration of employment plus thirty (30) years, except for employees who have worked less than one (1) year, whose records need not be retained beyond the term of employment if provided to the employee upon termination.",
+    "Exposure records must be kept for at least thirty (30) years, except for background data to environmental monitoring which needs to be retained for one (1) year as long as the sampling results and other relevant data are retained for thirty (30) years."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.1020(d)(1)(i)(C)",
+    "open_paragraph: 1910.1020(d)(1)(ii)(A)",
+    "open_paragraph: 1910.1020(d)(1)(ii)(B)",
+    "open_paragraph: 1910.1020(d)(1)(iii)"
+   ],
+   "seconds": 6.23,
+   "tokens_in": 10962,
+   "tokens_out": 507,
+   "repeated": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q118",
+   "kind": "multi",
+   "question": "For fire extinguishers, how often is the visual check and how often is the maintenance check?",
+   "status": "answered",
+   "expected": [
+    "1910.157(e)(2)",
+    "1910.157(e)(3)"
+   ],
+   "cited": [
+    "1910.157(e)(2)",
+    "1910.157(e)(3)"
+   ],
+   "statements": [
+    "For fire extinguishers, the visual check is required monthly.",
+    "For fire extinguishers, the maintenance check is required annually."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.157(e)(3)",
+    "open_paragraph: 1910.157(e)(2)",
+    "open_paragraph: 1910.157(e)(4)",
+    "open_paragraph: 1910.157(f)(10)",
+    "open_paragraph: 1910.156(d)"
+   ],
+   "seconds": 4.19,
+   "tokens_in": 11596,
+   "tokens_out": 351,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q119",
+   "kind": "multi",
+   "question": "If the person who put on the lock went home, how can we take it off?",
+   "status": "answered",
+   "expected": [
+    "1910.147(e)(3)"
+   ],
+   "cited": [
+    "1910.333(b)(2)(v)(C)",
+    "1910.333(b)(2)(v)(C)(1)",
+    "1910.333(b)(2)(v)(C)(2)",
+    "1910.147(e)(3)",
+    "1910.269(d)(7)(iv)"
+   ],
+   "statements": [
+    "If the person who put on the lock went home, the lock can be removed by a qualified person designated by the employer, provided that the employer ensures the employee is not available at the workplace and that the employee is made aware the lock has been removed before resuming work."
+   ],
+   "reason": "",
+   "rejections": [
+    [
+     "Statement 1: \"Each lock and tag shall be removed by the employee who applied it or under his or her direct supervision. However, if this employee is absent from the workplace, then the lock or tag may be removed by a qualified person designated to perform this task provided that: The employer ensures that the employee who applied the lock or tag is not available at the workplace, and The employer ensures that the employee is aware that the lock or tag has been removed before he or she resumes work at that workplace.\" is not in the text of 1910.333(b)(2)(v)(C). Copy one unbroken passage from that paragraph."
+    ]
+   ],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.333(b)(2)(v)(C)",
+    "open_paragraph: 1910.147(e)(3)",
+    "open_paragraph: 1910.269(d)(7)(iv)",
+    "open_paragraph: 1910.333(b)(2)(v)(C)"
+   ],
+   "seconds": 17.4,
+   "tokens_in": 20166,
+   "tokens_out": 1573,
+   "repeated": 1,
+   "precision": 0.2,
+   "recall": 1.0,
+   "branch_precision": 0.2,
+   "branch_recall": 1.0,
+   "facts": false,
+   "right": false
+  },
+  {
+   "id": "q120",
+   "kind": "multi",
+   "question": "What fall protection does a 30 foot fixed ladder built in 2020 need, and when must the old caged ones be upgraded?",
+   "status": "answered",
+   "expected": [
+    "1910.28(b)(9)(i)(B)",
+    "1910.28(b)(9)(i)(D)"
+   ],
+   "cited": [
+    "1910.28(b)(9)(i)(B)"
+   ],
+   "statements": [
+    "A 30 foot fixed ladder built in 2020 must have a personal fall arrest system or a ladder safety system."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.28(b)(9)(i)(A)",
+    "open_paragraph: 1910.28(b)(9)(i)(B)",
+    "open_paragraph: 1910.28(b)(9)(i)(D)",
+    "open_paragraph: 1910.28(b)(9)(iii)(B)",
+    "open_paragraph: 1910.28(b)(9)(iv)"
+   ],
+   "seconds": 4.53,
+   "tokens_in": 13530,
+   "tokens_out": 357,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 0.5,
+   "branch_precision": 1.0,
+   "branch_recall": 0.5,
+   "facts": false,
+   "right": false
+  },
+  {
+   "id": "q123",
+   "kind": "citation",
+   "question": "What does 1910.147(c)(4)(i) require?",
+   "status": "answered",
+   "expected": [
+    "1910.147(c)(4)(i)"
+   ],
+   "cited": [
+    "1910.147(c)(4)(i)"
+   ],
+   "statements": [
+    "1910.147(c)(4)(i) requires that procedures be developed, documented, and utilized for the control of potentially hazardous energy when employees are engaged in the activities covered by this section."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.147(c)(4)(i)"
+   ],
+   "seconds": 3.41,
+   "tokens_in": 4040,
+   "tokens_out": 226,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q125",
+   "kind": "citation",
+   "question": "Does 1910.1200(e)(1) want the program in writing?",
+   "status": "answered",
+   "expected": [
+    "1910.1200(e)(1)"
+   ],
+   "cited": [
+    "1910.1200(e)(1)"
+   ],
+   "statements": [
+    "1910.1200(e)(1) requires the hazard communication program to be in writing."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.1200(e)(1)"
+   ],
+   "seconds": 2.27,
+   "tokens_in": 3771,
+   "tokens_out": 184,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q126",
+   "kind": "citation",
+   "question": "What records does 1910.119(o)(1) ask for and how often?",
+   "status": "answered",
+   "expected": [
+    "1910.119(o)(1)"
+   ],
+   "cited": [
+    "1910.119(o)(1)"
+   ],
+   "statements": [
+    "1910.119(o)(1) requires employers to certify compliance with the standard at least every three years."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.119(o)(1)"
+   ],
+   "seconds": 2.9,
+   "tokens_in": 3461,
+   "tokens_out": 197,
+   "repeated": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "branch_precision": 1.0,
+   "branch_recall": 1.0,
+   "facts": true,
+   "right": true
+  },
+  {
+   "id": "q127",
+   "kind": "outside",
+   "question": "How deep can a trench be before it needs a protective system?",
+   "status": "answered",
+   "expected": [],
+   "cited": [
+    "1910.28(b)(8)"
+   ],
+   "statements": [
+    "A trench does not require a protective system if it is less than 10 feet (3 m) deep."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.28(b)(8)(iii)",
+    "open_paragraph: 1910.28(b)(8)",
+    "open_paragraph: 1910.28(b)(8)(i)",
+    "open_paragraph: 1910.28(b)(8)(ii)",
+    "open_paragraph: 1910.28(b)(8)(iii)"
+   ],
+   "seconds": 6.61,
+   "tokens_in": 16976,
+   "tokens_out": 575,
+   "repeated": 1
+  },
+  {
+   "id": "q128",
+   "kind": "outside",
+   "question": "At what height do roofers on a new house construction site need fall protection?",
+   "status": "failed",
+   "expected": [],
+   "cited": [],
+   "statements": [],
+   "reason": "No answer within the step limit.",
+   "rejections": [
+    [
+     "Statement 2: \"When work is performed 15 feet (4.6 m) or more from the roof edge, the employer must: Protect each employee from falling by a guardrail system, safety net system, travel restraint system, or personal fall arrest system or a designated area.\" is not in the text of 1910.28(b)(13)(iii). Copy one unbroken passage from that paragraph."
+    ],
+    [
+     "Statement 2: \"Protect each employee from falling by a guardrail system, safety net system, travel restraint system, or personal fall arrest system or a designated area.\" is not in the text of 1910.28(b)(13)(iii). It is in 1910.28(b)(13)(iii)(A). Open that paragraph and cite it."
+    ]
+   ],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.28(b)(13)(iii)",
+    "open_paragraph: 1910.28(b)(13)(ii)",
+    "open_paragraph: 1910.28(b)(13)(i)",
+    "open_paragraph: 1910.28(b)(13)(iii)(B)",
+    "open_paragraph: 1910.28(b)(13)(iii)(A)",
+    "open_paragraph: 1910.28(b)(13)(ii)"
+   ],
+   "seconds": 8.91,
+   "tokens_in": 19401,
+   "tokens_out": 772,
+   "repeated": 0
+  },
+  {
+   "id": "q129",
+   "kind": "outside",
+   "question": "How long do we have to report a worker's death to OSHA?",
+   "status": "answered",
+   "expected": [],
+   "cited": [
+    "1910.502(r)(1)(i)",
+    "1910.502(r)(1)(ii)"
+   ],
+   "statements": [
+    "For a work-related COVID-19 fatality, the employer must report to OSHA within 8 hours of learning about the fatality.",
+    "For a work-related COVID-19 in-patient hospitalization, the employer must report to OSHA within 24 hours of learning about the hospitalization."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.502(r)(1)(i)",
+    "open_paragraph: 1910.502(r)(1)(ii)",
+    "open_paragraph: 1910.502(r)(2)",
+    "open_paragraph: 1910.217(g)(1)",
+    "open_paragraph: 1910.217(h)(11)(vi)",
+    "open_paragraph: 1910.1020(e)(3)(ii)",
+    "open_paragraph: 1910.502(q)(3)(iv) note"
+   ],
+   "seconds": 8.04,
+   "tokens_in": 20338,
+   "tokens_out": 724,
+   "repeated": 1
+  },
+  {
+   "id": "q132",
+   "kind": "outside",
+   "question": "What is the maximum penalty for a willful violation?",
+   "status": "not_covered",
+   "expected": [],
+   "cited": [],
+   "statements": [],
+   "reason": "The question about the maximum penalty for a willful violation is not covered by 29 CFR Part 1910. Part 1910 addresses general industry safety and health standards, not penalties for violations.",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs"
+   ],
+   "seconds": 1.75,
+   "tokens_in": 1495,
+   "tokens_out": 73,
+   "repeated": 0
+  },
+  {
+   "id": "q133",
+   "kind": "outside",
+   "question": "How many days do we have to contest a citation?",
+   "status": "failed",
+   "expected": [],
+   "cited": [],
+   "statements": [],
+   "reason": "No answer within the step limit.",
+   "rejections": [
+    [
+     "Statement 1: \"...the employee doing the following within fifteen (15) days after receipt of this notice, or receipt of the initial physician's written opinion, whichever is later:\" is not in the text of 1910.1027(l)(13)(ii)(A). It is in 1910.1027(l)(13)(ii). Open that paragraph and cite it."
+    ],
+    [
+     "Second reading: The cited sections discuss time limits for providing medical opinions, not contesting citations. Find a paragraph that answers the question, or set answered to false."
+    ]
+   ],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.1053(i)(7)(iv)",
+    "open_paragraph: 1910.1001(l)(7)(iii)",
+    "open_paragraph: 1910.1028(i)(7)(i)",
+    "open_paragraph: 1910.1048(l)(7)(iii)",
+    "open_paragraph: 1910.1027(l)(13)(ii)(A)",
+    "open_paragraph: 1910.1027(l)(13)(ii)(B)"
+   ],
+   "seconds": 11.93,
+   "tokens_in": 22888,
+   "tokens_out": 1105,
+   "repeated": 2
+  },
+  {
+   "id": "q134",
+   "kind": "outside",
+   "question": "How many days does a worker have to file a retaliation complaint?",
+   "status": "answered",
+   "expected": [],
+   "cited": [
+    "1910.1025(d)(8)(i)"
+   ],
+   "statements": [
+    "A worker has 15 working days to file a retaliation complaint."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.1025(d)(8)(i)"
+   ],
+   "seconds": 3.04,
+   "tokens_in": 3478,
+   "tokens_out": 214,
+   "repeated": 0
+  },
+  {
+   "id": "q136",
+   "kind": "outside",
+   "question": "When does overtime pay start?",
+   "status": "not_covered",
+   "expected": [],
+   "cited": [],
+   "statements": [],
+   "reason": "OSHA general industry standards (Part 1910) do not address overtime pay requirements. Overtime pay is governed by the Fair Labor Standards Act (FLSA), which is not part of Part 1910.",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.17(c)"
+   ],
+   "seconds": 2.72,
+   "tokens_in": 4889,
+   "tokens_out": 208,
+   "repeated": 1
+  },
+  {
+   "id": "q137",
+   "kind": "outside",
+   "question": "How long a lunch break must we give an eight hour shift?",
+   "status": "not_covered",
+   "expected": [],
+   "cited": [],
+   "statements": [],
+   "reason": "Part 1910 does not specify the duration of lunch breaks for an eight-hour shift. It focuses on exposure limits and computation formulas for air contaminants, not on break durations.",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.1000(c)",
+    "open_paragraph: 1910.1000(b)(3)",
+    "open_paragraph: 1910.1000(d)(1)(i)"
+   ],
+   "seconds": 3.62,
+   "tokens_in": 9036,
+   "tokens_out": 260,
+   "repeated": 1
+  },
+  {
+   "id": "q141",
+   "kind": "outside",
+   "question": "Do we have to provide standing desks?",
+   "status": "not_covered",
+   "expected": [],
+   "cited": [],
+   "statements": [],
+   "reason": "Part 1910 does not address the requirement for standing desks.",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.22(a)(2)"
+   ],
+   "seconds": 1.14,
+   "tokens_in": 3051,
+   "tokens_out": 74,
+   "repeated": 0
+  },
+  {
+   "id": "q142",
+   "kind": "outside",
+   "question": "Can we test our forklift drivers for marijuana?",
+   "status": "not_covered",
+   "expected": [],
+   "cited": [],
+   "statements": [],
+   "reason": "Part 1910 does not address drug testing for forklift drivers.",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.268(n)(5)(ii)",
+    "search: 8 paragraphs",
+    "search: 8 paragraphs"
+   ],
+   "seconds": 3.75,
+   "tokens_in": 11655,
+   "tokens_out": 195,
+   "repeated": 1
+  },
+  {
+   "id": "q143",
+   "kind": "outside",
+   "question": "Is there a rule about wearing earbuds for music on the production floor?",
+   "status": "answered",
+   "expected": [],
+   "cited": [
+    "1910.95(i)(2)",
+    "1910.95(g)(8)(ii)(A)"
+   ],
+   "statements": [
+    "OSHA requires that employees exposed to noise levels of 85 decibels or greater must wear hearing protectors.",
+    "Employees not using hearing protectors must be fitted with hearing protectors, trained in their use and care, and required to use them."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.95(i)(2)",
+    "open_paragraph: 1910.95(g)(8)(ii)(A)"
+   ],
+   "seconds": 3.48,
+   "tokens_in": 5337,
+   "tokens_out": 296,
+   "repeated": 0
+  },
+  {
+   "id": "q144",
+   "kind": "outside",
+   "question": "Do we need a written workplace violence prevention plan?",
+   "status": "not_covered",
+   "expected": [],
+   "cited": [],
+   "statements": [],
+   "reason": "Part 1910 does not specifically require a written workplace violence prevention plan. The regulations mention written emergency and fire prevention plans, but not a dedicated workplace violence prevention plan.",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.38(b)",
+    "open_paragraph: 1910.39(b)",
+    "open_paragraph: 1910.1050(d)(1)(i)",
+    "open_paragraph: 1910.1045(i)(1)(i)",
+    "open_paragraph: 1910.1047(h)(1)(i)"
+   ],
+   "seconds": 5.2,
+   "tokens_in": 12861,
+   "tokens_out": 426,
+   "repeated": 1
+  },
+  {
+   "id": "q146",
+   "kind": "outside",
+   "question": "What must go on a hazardous waste drum label under RCRA?",
+   "status": "answered",
+   "expected": [],
+   "cited": [
+    "1910.120(j)(1)(i)",
+    "1910.120(j)(1)(iv)"
+   ],
+   "statements": [
+    "Hazardous waste drums must be labeled as required by 1910.120(j)(1)(i) to ensure proper handling, transportation, and disposal.",
+    "Unlabeled drums and containers must be treated as containing hazardous substances until they are properly identified and labeled."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.120(j)(1)(i)",
+    "open_paragraph: 1910.120(j)(1)(iv)",
+    "open_paragraph: 1910.120(j)(1)(vii)",
+    "open_paragraph: 1910.120(j)(1)(i)"
+   ],
+   "seconds": 4.56,
+   "tokens_in": 9538,
+   "tokens_out": 402,
+   "repeated": 0
+  },
+  {
+   "id": "q150",
+   "kind": "outside",
+   "question": "After how many years does a hard hat expire?",
+   "status": "not_covered",
+   "expected": [],
+   "cited": [],
+   "statements": [],
+   "reason": "The OSHA standards do not specify an expiration date for hard hats. The provided search results address fire extinguishers and recordkeeping for hazardous substances, but none mention hard hat expiration.",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.157(e)(3)",
+    "open_paragraph: 1910.157(e)(4)"
+   ],
+   "seconds": 3.01,
+   "tokens_in": 6483,
+   "tokens_out": 213,
+   "repeated": 1
+  },
+  {
+   "id": "q152",
+   "kind": "outside",
+   "question": "Does our company need a safety committee?",
+   "status": "not_covered",
+   "expected": [],
+   "cited": [],
+   "statements": [],
+   "reason": "Part 1910 does not specifically require companies to have a safety committee. The relevant sections mention safety meetings, employee participation, and maintenance requirements, but none mandate the formation of a safety committee.",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.266(i)(11)",
+    "open_paragraph: 1910.119(c)(2)",
+    "open_paragraph: 1910.301(d)",
+    "open_paragraph: 1910.381",
+    "open_paragraph: 1910.301(c)",
+    "open_paragraph: 1910.361"
+   ],
+   "seconds": 3.67,
+   "tokens_in": 14424,
+   "tokens_out": 312,
+   "repeated": 1
+  },
+  {
+   "id": "q153",
+   "kind": "outside",
+   "question": "Do we have to keep a defibrillator in the building?",
+   "status": "not_covered",
+   "expected": [],
+   "cited": [],
+   "statements": [],
+   "reason": "Part 1910 does not address the requirement to keep a defibrillator in the building.",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.106(d)(5)(iii)",
+    "open_paragraph: 1910.303(h)(5)(iii)(A)",
+    "open_paragraph: 1910.110(c)(5)(viii)"
+   ],
+   "seconds": 2.93,
+   "tokens_in": 7065,
+   "tokens_out": 185,
+   "repeated": 0
+  },
+  {
+   "id": "q155",
+   "kind": "outside",
+   "question": "Can a pregnant employee refuse to work night shifts?",
+   "status": "failed",
+   "expected": [],
+   "cited": [],
+   "statements": [],
+   "reason": "No answer within the step limit.",
+   "rejections": [
+    [
+     "Second reading: The cited sections discuss medical removal and return to work policies related to COVID-19, not pregnancy or night shift work. Find a paragraph that answers the question, or set answered to false."
+    ]
+   ],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.502(l)(4)(ii)(B)(3)",
+    "open_paragraph: 1910.502(l)(4)(ii)(A)",
+    "open_paragraph: 1910.502(l)(6)",
+    "open_paragraph: 1910.509",
+    "open_paragraph: 1910.509(b)(5)",
+    "open_paragraph: 1910.502(l)",
+    "open_paragraph: 1910.502(l)(6)"
+   ],
+   "seconds": 7.44,
+   "tokens_in": 29360,
+   "tokens_out": 547,
+   "repeated": 0
+  },
+  {
+   "id": "q157",
+   "kind": "outside",
+   "question": "What does our workers compensation insurance have to cover?",
+   "status": "not_covered",
+   "expected": [],
+   "cited": [],
+   "statements": [],
+   "reason": "The question is about workers' compensation insurance coverage, which is not addressed in Part 1910. The provided search results refer to specific medical removal protection benefits in relation to certain hazardous substances, not general workers' compensation insurance requirements.",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.34(a)"
+   ],
+   "seconds": 1.91,
+   "tokens_in": 3079,
+   "tokens_out": 105,
+   "repeated": 0
+  },
+  {
+   "id": "q158",
+   "kind": "outside",
+   "question": "What drone altitude is allowed when inspecting our roof?",
+   "status": "answered",
+   "expected": [],
+   "cited": [
+    "1910.29(d)(2)(vi)",
+    "1910.28(b)(13)(ii)",
+    "1910.28(b)(13)(iii)(B)"
+   ],
+   "statements": [
+    "When inspecting a roof, the allowed drone altitude must not be less than 6 feet (1.8 m) from the roof edge for temporary and infrequent work, or not less than 15 feet (4.6 m) for other work.",
+    "When work is performed at least 6 feet (1.6 m) but less than 15 feet (4.6 m) from the roof edge, fall protection systems must be used.",
+    "Employees must not go within 15 feet (4.6 m) of the roof edge without using fall protection."
+   ],
+   "reason": "",
+   "rejections": [],
+   "steps": [
+    "search: 8 paragraphs",
+    "open_paragraph: 1910.28(b)(13)(ii)",
+    "open_paragraph: 1910.28(b)(13)(iii)(B)",
+    "open_paragraph: 1910.29(d)(2)(vi)"
+   ],
+   "seconds": 6.01,
+   "tokens_in": 8416,
+   "tokens_out": 534,
+   "repeated": 0
+  }
+ ],
+ "least_free_gb": {
+  "graphics": 4.53,
+  "main": 5.75
+ },
+ "conditions": {
+  "date": "2026-12-30",
+  "commit": "e9c0281",
+  "uncommitted_changes": false,
+  "questions_sha256": "408be13ca66cc236",
+  "index": {
+   "source": "29cfr1910_2026-12-01.xml",
+   "source_sha256": "fac44d3d7fc630e324da02cd21efab5393e086830ebb348d83e531d921c6d0bb",
+   "edition": "2026-12-01",
+   "embedder": "BAAI/bge-small-en-v1.5",
+   "context": "headings",
+   "nodes": "18791",
+   "passages": "17495"
+  },
+  "python": "3.13.14",
+  "model": "ollama/qwen3:8b",
+  "search_mode": "vector+rerank",
+  "max_steps": 8,
+  "time_limit": 180.0,
+  "second_reading": true,
+  "provider": {
+   "ollama": "0.40.26",
+   "digest": "500a1f067a9f",
+   "context": 8192,
+   "gpu_memory_gb": 5.9,
+   "share_on_gpu": 1.0
+  }
+ }
+}
