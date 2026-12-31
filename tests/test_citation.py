@@ -64,3 +64,8 @@ def test_reference_to_another_section():
 
 def test_missing_target_is_reported_not_hidden():
     assert refs("see paragraph (z) of this section", "1910.147(a)", []) == [("1910.147(z)", False)]
+
+
+def test_a_table_may_be_named_in_lower_case():
+    text = "in accordance with table J-1 of this section"
+    assert references(text, "1910.141(c)(1)(i)", lambda i: True) == [("1910.141 Table J-1", True)]

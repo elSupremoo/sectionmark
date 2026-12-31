@@ -80,7 +80,7 @@ def test_text_search_returns_each_paragraph_once(any_store):
 
 def test_vector_search_puts_the_same_text_first(any_store):
     passage = any_store.passage("1910.151(b)", 0)
-    vector = HashEmbedder().query(f"{passage.context}\n{passage.body}")
+    vector = HashEmbedder().query(passage.full)
     hits = any_store.match_vector(vector, 5)
     assert hits[0].node_id == "1910.151(b)"
     assert hits[0].score == pytest.approx(1.0, abs=1e-4)

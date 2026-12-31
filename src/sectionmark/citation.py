@@ -120,7 +120,7 @@ _SECTION_LIST = re.compile(
     r"1910\.\d{1,4}(?:" + MARKER + r")*(?P<more>(?:\s*(?:,|and|or|through)\s*(?:and\s+|or\s+)?"
     + _GROUP + r")+)"
 )
-_NAMED = re.compile(r"\bTable\s+(?P<table>[A-Z]{1,2}-\d+(?:-\d+)?)\b")
+_NAMED = re.compile(r"\b[Tt]able\s+(?P<table>[A-Z]{1,2}-\d+(?:-\d+)?)\b")
 
 
 def _form(marker: str) -> str:

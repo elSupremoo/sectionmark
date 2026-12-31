@@ -37,7 +37,7 @@ def sample(part):
 
 def fill(store, nodes):
     texts = list(passages(nodes))
-    vectors = HashEmbedder().passages(f"{p.context}\n{p.body}" for p in texts)
+    vectors = HashEmbedder().passages(p.full for p in texts)
     store.build(nodes, texts, vectors, {"edition": "2026-12-01", "embedder": "hash"})
     return store
 

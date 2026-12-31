@@ -10,7 +10,7 @@ from sectionmark.embed import Embedder, Reranker
 from sectionmark.nodes import Node
 from sectionmark.store import Hit, Store
 
-MODES = ("bm25", "vector", "hybrid", "hybrid+rerank")
+MODES = ("bm25", "vector", "hybrid", "vector+rerank", "hybrid+rerank")
 
 
 @dataclass
@@ -55,7 +55,7 @@ class Retriever:
     def _ranked(self, query: str, limit: int, mode: str) -> list[Result]:
         hits: dict[str, Hit] = {}
         rankings: list[list[str]] = []
-        if mode != "vector":
+        if not mode.startswith("vector"):
             found = self.store.match_text(query, self.pool)
             rankings.append([h.node_id for h in found])
             hits.update({h.node_id: h for h in found})
@@ -65,12 +65,9 @@ class Retriever:
             for h in found:
                 hits.setdefault(h.node_id, h)
         order = rrf(rankings)
-        if mode == "hybrid+rerank" and self.reranker and order:
+        if mode.endswith("+rerank") and self.reranker and order:
             head = order[: self.rerank_pool]
-            texts = []
-            for node_id, _ in head:
-                p = self.store.passage(node_id, hits[node_id].seq)
-                texts.append(f"{p.context}\n{p.body}" if p.context else p.body)
+            texts = [self.store.passage(i, hits[i].seq).full for i, _ in head]
             scores = self.reranker.score(query, texts)
             reranked = sorted(zip(scores, head, strict=True), key=lambda pair: -pair[0])
             order = [(node_id, score) for score, (node_id, _) in reranked]

@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from collections.abc import Iterable
+from collections.abc import Container
 from dataclasses import dataclass, field
 
 from sectionmark import citation
@@ -54,13 +54,28 @@ def quote_in(quote: str, text: str) -> bool:
     return normalise(quote).strip(" .,;:\"'") in normalise(text)
 
 
-def check(draft: Draft, opened: Iterable[str], store: Store) -> list[str]:
+def check_quote(c: Quote, opened: Container[str] | None, store: Store) -> str | None:
+    """What is wrong with one citation, or None. Pass opened=None if nobody kept track."""
+    node_id = citation.parse(c.citation)
+    node = store.resolve(node_id) if node_id else None
+    if node is None:
+        return f'"{c.citation}" is not a paragraph of Part 1910.'
+    if opened is not None and node.id not in opened:
+        return f"{node.id} was not opened. Open it before citing it."
+    if len(re.findall(r"\w+", c.quote)) < MIN_QUOTE_WORDS:
+        return f"the quote from {node.id} is too short to check."
+    if not quote_in(c.quote, node.full_text):
+        return (f'"{c.quote}" is not in the text of {node.id}. Copy one unbroken passage from '
+                "that paragraph.")
+    return None
+
+
+def check(draft: Draft, opened: Container[str], store: Store) -> list[str]:
     """Problems with a draft, worded so that the model can fix them. Empty means it passes."""
     if not draft.answered:
         return ["Do not add statements when answered is false."] if draft.statements else []
     if not draft.statements:
         return ["There are no statements. Add them, or set answered to false."]
-    opened = set(opened)
     problems = []
     for number, statement in enumerate(draft.statements, start=1):
         where = f"Statement {number}"
@@ -69,15 +84,6 @@ def check(draft: Draft, opened: Iterable[str], store: Store) -> list[str]:
         if not statement.citations:
             problems.append(f"{where} has no citation.")
         for c in statement.citations:
-            node_id = citation.parse(c.citation)
-            node = store.resolve(node_id) if node_id else None
-            if node is None:
-                problems.append(f'{where}: "{c.citation}" is not a paragraph of Part 1910.')
-            elif node.id not in opened:
-                problems.append(f"{where}: {node.id} was not opened. Open it before citing it.")
-            elif len(re.findall(r"\w+", c.quote)) < MIN_QUOTE_WORDS:
-                problems.append(f"{where}: the quote from {node.id} is too short to check.")
-            elif not quote_in(c.quote, node.full_text):
-                problems.append(f'{where}: "{c.quote}" is not in the text of {node.id}. Copy one '
-                                "unbroken passage from that paragraph.")
+            if problem := check_quote(c, opened, store):
+                problems.append(f"{where}: {problem}")
     return problems

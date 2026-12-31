@@ -4,6 +4,9 @@ A paragraph such as "(ii) Making all reasonable efforts to contact the
 authorized employee" says little on its own. Its passage therefore carries the
 section title, the headings above it and, inside a list, the sentence that
 introduces the list. Search reads the passage. Answers quote only the paragraph.
+
+A long table is one passage per row, with the column names written into the row:
+"Substance: Acetone; ppm: 1000". Twelve rows to a passage hid the substance among others.
 """
 
 from __future__ import annotations
@@ -15,7 +18,7 @@ from dataclasses import dataclass
 from sectionmark.nodes import Node
 
 MAX_WORDS = 220  # the embedding model reads 512 tokens
-TABLE_ROWS = 12
+SMALL_TABLE = 12  # rows; a longer table gets one passage for each row
 
 
 @dataclass(frozen=True)
@@ -24,6 +27,10 @@ class Passage:
     seq: int
     context: str
     body: str
+
+    @property
+    def full(self) -> str:
+        return f"{self.context}\n{self.body}" if self.context else self.body
 
 
 def _lead_in(text: str) -> str:
@@ -36,12 +43,14 @@ def _lead_in(text: str) -> str:
 
 def _chunks(node: Node) -> Iterator[str]:
     if node.kind == "table":
-        lines = node.text.split("\n")
-        if len(lines) <= TABLE_ROWS + 1:
+        header, *rows = node.text.split("\n")
+        if len(rows) <= SMALL_TABLE:
             yield node.text
             return
-        for start in range(1, len(lines), TABLE_ROWS):
-            yield "\n".join([lines[0], *lines[start : start + TABLE_ROWS]])
+        labels = header.split(" | ")
+        for row in rows:
+            cells = zip(labels, row.split(" | "), strict=False)
+            yield "; ".join(f"{label}: {cell}" for label, cell in cells if cell)
         return
     words: list[str] = []
     for sentence in re.split(r"(?<=[.;:]) ", node.text):
@@ -54,7 +63,8 @@ def _chunks(node: Node) -> Iterator[str]:
         yield " ".join(words)
 
 
-def passages(nodes: list[Node]) -> Iterator[Passage]:
+def passages(nodes: list[Node], context: bool = True) -> Iterator[Passage]:
+    """With context=False, only the paragraphs themselves. It is there to be compared with."""
     by_id = {n.id: n for n in nodes}
     for node in nodes:
         if node.reserved or not (node.text or node.kind == "appendix"):
@@ -69,7 +79,7 @@ def passages(nodes: list[Node]) -> Iterator[Passage]:
             parent = by_id.get(parent.parent or "")
         if not trail and node.kind == "appendix":
             trail.append(node.subpart)
-        context = " > ".join(reversed(trail))
+        above = " > ".join(reversed(trail)) if context else ""
         for seq, chunk in enumerate(_chunks(node) if node.text else [""]):
             body = f"{node.heading} {chunk}".strip()
-            yield Passage(node.id, seq, context, body)
+            yield Passage(node.id, seq, above, body)

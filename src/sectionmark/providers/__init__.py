@@ -1,0 +1,25 @@
+from sectionmark.config import Settings
+from sectionmark.providers.base import (
+    Provider,
+    ProviderError,
+    Reply,
+    Results,
+    ToolCall,
+    ToolOutput,
+    User,
+)
+
+__all__ = ["Provider", "ProviderError", "Reply", "Results", "ToolCall", "ToolOutput", "User",
+           "make_provider"]
+
+
+def make_provider(settings: Settings) -> Provider:
+    if settings.provider == "claude":
+        from sectionmark.providers.claude import ClaudeProvider
+
+        return ClaudeProvider(settings.claude_model)
+    if settings.provider == "ollama":
+        from sectionmark.providers.ollama import OllamaProvider
+
+        return OllamaProvider(settings.ollama_model, settings.ollama_url)
+    raise ValueError("SECTIONMARK_PROVIDER must be ollama or claude")

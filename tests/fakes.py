@@ -7,6 +7,8 @@ import zlib
 
 import numpy as np
 
+from sectionmark.providers.base import Reply, ToolCall
+
 
 class HashEmbedder:
     """A bag of words hashed into a vector. Texts that share words come out similar."""
@@ -30,3 +32,34 @@ class OverlapReranker:
     def score(self, query, texts):
         words = set(re.findall(r"[a-z]{4,}", query.lower()))
         return [float(len(words & set(re.findall(r"[a-z]{4,}", t.lower())))) for t in texts]
+
+
+class ScriptedProvider:
+    """Plays a fixed list of replies and records what it was sent."""
+
+    name = "scripted"
+
+    def __init__(self, *replies):
+        self.replies = list(replies)
+        self.seen = []
+
+    def reply(self, system, tools, history, timeout):
+        self.seen.append(list(history))
+        item = self.replies.pop(0) if self.replies else Reply("...")
+        if isinstance(item, Exception):
+            raise item
+        return item
+
+
+def call(name, **arguments):
+    return Reply(calls=[ToolCall(f"c_{name}", name, arguments)])
+
+
+def submit(*pairs, text="A statement."):
+    citations = [{"paragraph": p, "quote": q} for p, q in pairs]
+    return call("submit_answer", answered=True, reason="",
+                statements=[{"text": text, "citations": citations}])
+
+
+def refuse(reason="Not covered."):
+    return call("submit_answer", answered=False, statements=[], reason=reason)

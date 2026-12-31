@@ -75,3 +75,14 @@ def test_filler_words_are_dropped_unless_nothing_else_is_left():
 def test_unknown_mode_is_refused(store):
     with pytest.raises(ValueError, match="bm25"):
         Retriever(store, None, mode="magic")
+
+
+def test_a_row_of_a_long_table_carries_the_column_names(sample):
+    rows = [p.body for p in passages(sample) if p.node_id == "1910.1000 Table Z-1"]
+    acetone = next(r for r in rows if "Acetone" in r)
+    assert "Substance: Acetone;" in acetone
+    assert "ppm (a) ¹: 1000" in acetone
+
+
+def test_passages_without_context_hold_only_the_paragraph(sample):
+    assert all(p.context == "" and p.full == p.body for p in passages(sample, context=False))
