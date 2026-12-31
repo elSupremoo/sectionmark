@@ -70,6 +70,12 @@ def test_the_first_page_lists_the_sections(client):
     assert "/p/1910.147" in page.text
 
 
+def test_the_contents_as_a_fragment(client):
+    fragment = client().get("/", headers={"X-Fragment": "1"}).text
+    assert "Contents of Part 1910" in fragment
+    assert "<html" not in fragment
+
+
 def test_what_a_model_writes_is_escaped(client):
     page = client(refuse("<script>alert(1)</script>")).get("/", params={"q": "<b>x</b>"})
     assert "<script>alert" not in page.text

@@ -49,14 +49,14 @@ function ask(question) {
     answer.innerHTML = JSON.parse(event.data).html;
     answer.querySelector("h2").focus({ preventScroll: true });
     const cite = answer.querySelector(".cite");
-    if (cite) open(cite, false);
+    show(cite ? cite.href : "/", false); // a paragraph of the last answer would mislead
   });
   // The browser would ask the same question again after a lost connection.
   source.onerror = () => failed("The connection to the server was lost. Ask again.");
 }
 
-async function open(link, move = true) {
-  const url = new URL(link.href);
+async function show(address, move = true) {
+  const url = new URL(address, location.href);
   let response;
   try {
     response = await fetch(url, { headers: { "X-Fragment": "1" } });
@@ -106,6 +106,6 @@ document.addEventListener("click", (event) => {
     ask(url.searchParams.get("q"));
   } else if (url.pathname.startsWith("/p/")) {
     event.preventDefault();
-    open(link);
+    show(link.href);
   }
 });

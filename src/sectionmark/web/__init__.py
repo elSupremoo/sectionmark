@@ -86,8 +86,11 @@ def create_app(answerer: Answerer) -> FastAPI:
         return node
 
     @app.get("/", response_class=HTMLResponse)
-    def home(q: str = Query("", max_length=LONGEST_QUESTION)):
-        """The page. With a question and no JavaScript, the answer is in the page itself."""
+    def home(request: Request, q: str = Query("", max_length=LONGEST_QUESTION)):
+        """The page. With a question and no JavaScript, the answer is in the page itself.
+        `X-Fragment` asks for the contents without the page around them."""
+        if request.headers.get("x-fragment"):
+            return render("contents.html", subparts=subparts)
         answer = answerer.ask(q) if q.strip() else None
         shown = None
         if answer and answer.statements:

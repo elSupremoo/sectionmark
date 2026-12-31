@@ -80,7 +80,7 @@ h1 { font-size: 2rem; line-height: 1.12; font-weight: 750; letter-spacing: -0.01
 form { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem 0.75rem; }
 label { grid-column: 1 / -1; font-weight: 650; }
 textarea {
-  min-height: 4.6rem; padding: 0.7rem 0.85rem; resize: vertical;
+  field-sizing: content; min-height: 4.6rem; max-height: 14rem; padding: 0.7rem 0.85rem; resize: vertical;
   font: inherit; color: #000; background: #fff; border: 0; border-radius: 3px;
 }
 button {
@@ -103,6 +103,7 @@ button:hover { background: #ffe359; }
 @keyframes blink { to { opacity: 0.15; } }
 
 #answer { display: grid; gap: 1rem; }
+#answer h2:focus { outline: none; } /* focused by the script, for screen readers */
 .statements { display: grid; gap: 1.25rem; }
 .statements p { font-size: 1.25rem; line-height: 1.42; font-weight: 500; text-wrap: pretty; }
 .cite {
@@ -123,8 +124,7 @@ summary { cursor: pointer; }
 .book:focus { outline: none; }
 .book article { max-width: 48rem; }
 .book h2 { font-size: 1.75rem; line-height: 1.22; font-weight: 600; text-wrap: balance; }
-.book h2 a { text-decoration: none; }
-.book h2 a:hover { text-decoration: underline; }
+.book h2 a { text-underline-offset: 0.14em; }
 .subpart { font-size: 0.9375rem; margin-bottom: 0.35rem; }
 .subpart a { color: var(--soft); }
 .aside, .source, .refers { font-family: var(--sans); font-size: 0.9375rem; }
