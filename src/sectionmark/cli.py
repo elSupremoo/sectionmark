@@ -64,6 +64,8 @@ def _parser() -> argparse.ArgumentParser:
             sub.add_argument("--provider", choices=["ollama", "claude"])
             sub.add_argument("--search-mode", dest="search_mode")
             sub.add_argument("--limit", type=int)
+            sub.add_argument("--restart-every", type=int, default=5, metavar="N",
+                             help="reload the local model after N questions to free memory")
     for sub in parts.choices.values():
         sub.add_argument("--out", default="results")
     return parser
@@ -185,7 +187,7 @@ def _eval_answers(args, settings: Settings) -> None:
                        time_limit=settings.time_limit)
     name = args.name or f"answers_{args.split}"
     journal = Journal(Path(args.out) / f"{name}.partial.jsonl", setup)
-    report = evaluate(questions, answerer, journal, progress)
+    report = evaluate(questions, answerer, journal, progress, args.restart_every)
     report = {"split": args.split, **report, "conditions": setup}
     markdown = answers_markdown(report)
     print(markdown)

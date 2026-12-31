@@ -66,3 +66,6 @@ class Provider(Protocol):
 
     def reply(self, system: str, tools: list[ToolSpec], history: list[Turn],
               timeout: float) -> Reply: ...
+
+    def restart(self) -> None:
+        """Free what a long run has piled up. Nothing to do for a model that runs elsewhere."""

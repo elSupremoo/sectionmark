@@ -164,6 +164,19 @@ def test_ollama_gives_up_when_the_repeated_call_is_cut_off():
         ollama(handle).reply(SYSTEM, TOOLS, [User("?")], 30)
 
 
+def test_ollama_restart_unloads_and_loads_the_model():
+    sent = []
+
+    def handle(request):
+        sent.append((request.url.path, json.loads(request.content)))
+        return httpx2.Response(200, json={"done": True})
+
+    ollama(handle).restart()
+    assert sent == [
+        ("/api/generate", {"model": "qwen3:14b", "keep_alive": 0}),
+        ("/api/generate", {"model": "qwen3:14b", "options": {"num_ctx": 8192}})]
+
+
 def refuse_connection(request):
     raise httpx2.ConnectError("refused")
 

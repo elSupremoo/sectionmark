@@ -139,11 +139,14 @@ class Journal:
 
 
 def evaluate(questions: list[Question], answerer: Answerer, journal: Journal | None = None,
-             progress: Callable[[dict], None] = lambda row: None) -> dict:
-    rows = []
+             progress: Callable[[dict], None] = lambda row: None, restart_every: int = 0) -> dict:
+    rows, asked = [], 0
     for q in questions:
         row = journal.rows.get(q.id) if journal else None
         if row is None:
+            if restart_every and asked % restart_every == 0:
+                answerer.provider.restart()  # not part of the time of any question
+            asked += 1
             row = score(q, answerer.ask(q.question))
             if journal:
                 journal.add(row)

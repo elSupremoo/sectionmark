@@ -64,6 +64,15 @@ class OllamaProvider(Provider):
                      sum(d.get("prompt_eval_count", 0) for d in used),
                      sum(d.get("eval_count", 0) for d in used), repeated=len(used) - 1)
 
+    def restart(self) -> None:
+        """Unload the model and load it again.
+
+        The process that runs the model keeps earlier prompts in main memory, up to 8 GB, for
+        when they come back. In an evaluation they never do, and a small machine runs out.
+        """
+        for request in ({"keep_alive": 0}, {"options": {"num_ctx": CONTEXT}}):
+            self.client.post("/api/generate", json={"model": self.model, **request}, timeout=120)
+
     def _post(self, body: dict[str, Any], timeout: float) -> dict[str, Any]:
         try:
             response = self.client.post("/api/chat", json=body, timeout=max(timeout, 0.1))

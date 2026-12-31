@@ -1,4 +1,5 @@
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from conftest import ROOT, fill
@@ -125,6 +126,16 @@ def test_a_run_that_stops_goes_on_where_it_was(tmp_path):
     assert second.asked == ["Question 2?", "Question 3?"]
     assert report["questions"] == 4
     assert len(Journal(path, {"model": "a"}).rows) == 4
+
+
+def test_the_model_is_restarted_between_questions():
+    log = []
+    answerer = Counting()
+    answerer.asked = log
+    answerer.provider = SimpleNamespace(restart=lambda: log.append("restart"))
+    questions = [question(id=f"q{i}", question=f"Question {i}?") for i in range(3)]
+    answers.evaluate(questions, answerer, restart_every=2)
+    assert log == ["restart", "Question 0?", "Question 1?", "restart", "Question 2?"]
 
 
 def test_rows_from_another_setup_are_not_mixed_in(tmp_path):
